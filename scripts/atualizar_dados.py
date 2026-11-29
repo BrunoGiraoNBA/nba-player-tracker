@@ -1412,11 +1412,22 @@ def tentar_baixar_game_log_validado(
             return conteudo, url_final
 
         except urllib.error.HTTPError as erro:
+            ultimo_erro = erro
+            print(f"    Falha HTTP {erro.code}: {erro.reason}")
+
+            if erro.code == 404 and tentativa < MAXIMO_TENTATIVAS_GAME_LOG:
+                espera = PAUSA_ENTRE_TENTATIVAS * tentativa
+
+                print(
+                    f"    Aguardando {espera} segundos "
+                    "antes de tentar novamente."
+                )
+
+                time.sleep(espera)
+                continue
+
             if aceitar_404 and erro.code == 404:
                 return None, None
-
-            ultimo_erro = erro
-            print(f"    Falha: {erro}")
 
         except (
             urllib.error.URLError,
