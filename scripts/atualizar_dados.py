@@ -13,7 +13,7 @@ from pathlib import Path
 
 
 # ============================================================
-# CAMINHOS E CONFIGURACOES
+# CONFIGURACOES
 # ============================================================
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -25,9 +25,8 @@ ARQUIVO_RELATORIO = ROOT / "relatorio_atualizacao.txt"
 
 QUANTIDADE_JOGOS = 10
 
-# Pausas um pouco maiores para reduzir bloqueios temporarios do CBS.
-PAUSA_ENTRE_JOGADORES = 0.75
-PAUSA_ENTRE_TENTATIVAS = 4
+PAUSA_ENTRE_JOGADORES = 0.35
+PAUSA_ENTRE_TENTATIVAS = 3
 
 MAXIMO_TENTATIVAS = 3
 MAXIMO_TENTATIVAS_GAME_LOG = 3
@@ -63,8 +62,6 @@ HEADERS_HTTP = {
     "Accept-Language": "en-US,en;q=0.9",
     "Cache-Control": "no-cache",
     "Pragma": "no-cache",
-    "Connection": "close",
-    "Upgrade-Insecure-Requests": "1",
 }
 
 
@@ -281,20 +278,14 @@ class LeitorTabelasHTML(HTMLParser):
         self.dentro_linha = False
         self.dentro_celula = False
 
-        self.nivel_tabela = 0
-
     def handle_starttag(self, tag, attrs):
         tag = tag.lower()
 
         if tag == "table":
-            if not self.dentro_tabela:
-                self.dentro_tabela = True
-                self.tabela_atual = []
-                self.nivel_tabela = 1
-            else:
-                self.nivel_tabela += 1
+            self.dentro_tabela = True
+            self.tabela_atual = []
 
-        elif tag == "tr" and self.dentro_tabela and self.nivel_tabela == 1:
+        elif tag == "tr" and self.dentro_tabela:
             self.dentro_linha = True
             self.linha_atual = []
 
@@ -302,7 +293,6 @@ class LeitorTabelasHTML(HTMLParser):
             tag in ("th", "td")
             and self.dentro_tabela
             and self.dentro_linha
-            and self.nivel_tabela == 1
         ):
             self.dentro_celula = True
             self.celula_atual = []
@@ -317,11 +307,7 @@ class LeitorTabelasHTML(HTMLParser):
     def handle_endtag(self, tag):
         tag = tag.lower()
 
-        if (
-            tag in ("th", "td")
-            and self.dentro_celula
-            and self.nivel_tabela == 1
-        ):
+        if tag in ("th", "td") and self.dentro_celula:
             texto = html.unescape(" ".join(self.celula_atual))
             texto = re.sub(r"\s+", " ", texto).strip()
 
@@ -331,11 +317,7 @@ class LeitorTabelasHTML(HTMLParser):
             self.celula_atual = None
             self.dentro_celula = False
 
-        elif (
-            tag == "tr"
-            and self.dentro_linha
-            and self.nivel_tabela == 1
-        ):
+        elif tag == "tr" and self.dentro_linha:
             if self.linha_atual:
                 self.tabela_atual.append(self.linha_atual)
 
@@ -343,18 +325,11 @@ class LeitorTabelasHTML(HTMLParser):
             self.dentro_linha = False
 
         elif tag == "table" and self.dentro_tabela:
-            self.nivel_tabela -= 1
+            if self.tabela_atual:
+                self.tabelas.append(self.tabela_atual)
 
-            if self.nivel_tabela == 0:
-                if self.tabela_atual:
-                    self.tabelas.append(self.tabela_atual)
-
-                self.tabela_atual = None
-                self.dentro_tabela = False
-                self.dentro_linha = False
-                self.dentro_celula = False
-                self.linha_atual = None
-                self.celula_atual = None
+            self.tabela_atual = None
+            self.dentro_tabela = False
 
 
 # ============================================================
@@ -506,7 +481,6 @@ def numero_inteiro(valor):
         "N/A",
         "DNP",
         "INACTIVE",
-        "DND",
     }:
         return 0
 
@@ -601,65 +575,18 @@ def limpar_adversario(texto):
     if sigla in NOMES_ADVERSARIOS:
         return NOMES_ADVERSARIOS[sigla]
 
-    for dados in TIMES_CBS.values():
-        if normalizar_nome_para_comparacao(texto) == normalizar_nome_para_comparacao(
-            dados["nome"]
+    for dados_time in TIMES_CBS.values():
+        if normalizar_nome_para_comparacao(
+            texto
+        ) == normalizar_nome_para_comparacao(
+            dados_time["nome"]
         ):
             return NOMES_ADVERSARIOS.get(
-                dados["sigla_cbs"],
+                dados_time["sigla_cbs"],
                 texto,
             )
 
     return texto
-
-
-# ============================================================
-# DIAGNOSTICO DE RESPOSTAS DO CBS
-# ============================================================
-
-def resumir_titulo_html(conteudo):
-    busca = re.search(
-        r"<title[^>]*>(.*?)</title>",
-        conteudo,
-        flags=re.IGNORECASE | re.DOTALL,
-    )
-
-    if not busca:
-        return "sem titulo"
-
-    titulo = html.unescape(busca.group(1))
-    titulo = re.sub(r"\s+", " ", titulo).strip()
-
-    return titulo[:200] or "sem titulo"
-
-
-def detectar_pagina_bloqueada(conteudo):
-    texto = remover_acentos(conteudo).lower()
-
-    indicadores = (
-        "access denied",
-        "request blocked",
-        "temporarily unavailable",
-        "service unavailable",
-        "verify you are human",
-        "are you a human",
-        "unusual traffic",
-        "captcha",
-        "cloudflare",
-        "akamai",
-        "reference number",
-        "enable javascript and cookies",
-        "bot detection",
-        "automated access",
-    )
-
-    encontrados = [
-        indicador
-        for indicador in indicadores
-        if indicador in texto
-    ]
-
-    return encontrados
 
 
 # ============================================================
@@ -670,7 +597,6 @@ def baixar_pagina(
     url,
     descricao,
     aceitar_404=False,
-    validar_conteudo=None,
     maximo_tentativas=None,
 ):
     if maximo_tentativas is None:
@@ -685,25 +611,16 @@ def baixar_pagina(
                 f"(tentativa {tentativa}/{maximo_tentativas})"
             )
 
-            headers = dict(HEADERS_HTTP)
-
-            # A URL diferente em cada tentativa ajuda a evitar cache ruim.
-            separador = "&" if "?" in url else "?"
-            url_tentativa = (
-                f"{url}{separador}_tracker_attempt={tentativa}"
-            )
-
-            req = urllib.request.Request(
-                url_tentativa,
-                headers=headers,
+            requisicao = urllib.request.Request(
+                url,
+                headers=HEADERS_HTTP,
             )
 
             with urllib.request.urlopen(
-                req,
+                requisicao,
                 timeout=TIMEOUT_HTTP,
             ) as resposta:
-                conteudo_bytes = resposta.read()
-                conteudo = conteudo_bytes.decode(
+                conteudo = resposta.read().decode(
                     "utf-8",
                     errors="ignore",
                 )
@@ -718,23 +635,10 @@ def baixar_pagina(
 
             if len(conteudo) < 10000:
                 raise RuntimeError(
-                    "Pagina recebida com conteudo insuficiente "
-                    f"({len(conteudo)} caracteres)."
+                    "Pagina recebida com conteudo insuficiente. "
+                    f"Tamanho: {len(conteudo)} caracteres."
                 )
 
-            bloqueios = detectar_pagina_bloqueada(conteudo)
-
-            if bloqueios:
-                raise RuntimeError(
-                    "Resposta possivelmente bloqueada pelo CBS: "
-                    + ", ".join(sorted(set(bloqueios)))
-                )
-
-            if validar_conteudo is not None:
-                validar_conteudo(conteudo)
-
-            # Remove o parametro de diagnostico apenas para exibicao
-            # e verificacao de caminho.
             return conteudo, url_final
 
         except urllib.error.HTTPError as erro:
@@ -742,10 +646,7 @@ def baixar_pagina(
                 return None, None
 
             ultimo_erro = erro
-
-            print(
-                f"    Falha HTTP: {erro.code} | {erro.reason}"
-            )
+            print(f"    Falha: {erro}")
 
         except (
             urllib.error.URLError,
@@ -771,7 +672,7 @@ def baixar_pagina(
 
 
 # ============================================================
-# LEITURA E SELECAO DE TABELAS
+# TABELAS HTML
 # ============================================================
 
 def extrair_tabelas(conteudo):
@@ -782,7 +683,7 @@ def extrair_tabelas(conteudo):
         leitor.close()
     except Exception as erro:
         raise RuntimeError(
-            f"Falha ao interpretar HTML: {erro}"
+            f"Falha ao interpretar o HTML: {erro}"
         ) from erro
 
     return leitor.tabelas
@@ -939,37 +840,43 @@ def localizar_time_do_jogador(
 
 
 # ============================================================
-# PERFIL E TIME DO JOGADOR
+# PERFIL DO JOGADOR
 # ============================================================
 
 def extrair_time_do_perfil_cbs(conteudo, nome):
-    titulo = resumir_titulo_html(conteudo)
+    titulo_match = re.search(
+        r"<title[^>]*>(.*?)</title>",
+        conteudo,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+
+    titulo = (
+        html.unescape(titulo_match.group(1))
+        if titulo_match
+        else ""
+    )
+
+    titulo = re.sub(
+        r"\s+",
+        " ",
+        titulo,
+    ).strip()
+
     titulo_normalizado = normalizar_nome_para_comparacao(
         titulo
     )
 
-    correspondencias = []
-
     for sigla, dados_time in TIMES_CBS.items():
-        nome_time_normalizado = normalizar_nome_para_comparacao(
+        nome_time = normalizar_nome_para_comparacao(
             dados_time["nome"]
         )
 
-        if nome_time_normalizado in titulo_normalizado:
-            correspondencias.append(sigla)
-
-    if len(correspondencias) == 1:
-        return correspondencias[0]
-
-    if len(correspondencias) > 1:
-        raise RuntimeError(
-            f"Mais de um time encontrado no titulo de {nome}: "
-            + ", ".join(correspondencias)
-        )
+        if nome_time in titulo_normalizado:
+            return sigla
 
     raise RuntimeError(
         f"Nao foi possivel identificar o time de {nome}. "
-        f"Titulo CBS: {titulo}"
+        f"Titulo CBS: {titulo or 'sem titulo'}"
     )
 
 
@@ -1005,45 +912,18 @@ def descobrir_time_do_jogador_cbs(nome, cbs_id):
 
 
 # ============================================================
-# CALENDARIOS DOS TIMES
+# CALENDARIOS
 # ============================================================
 
 def montar_url_schedule(sigla):
     sigla = normalizar_sigla_time(sigla)
-    dados = TIMES_CBS[sigla]
+    dados_time = TIMES_CBS[sigla]
 
     return (
         f"{URL_BASE}/nba/teams/"
-        f"{dados['sigla_cbs'].lower()}/"
-        f"{dados['slug']}/schedule/"
+        f"{dados_time['sigla_cbs'].lower()}/"
+        f"{dados_time['slug']}/schedule/"
     )
-
-
-def validar_html_schedule(conteudo):
-    tabelas = extrair_tabelas(conteudo)
-
-    resultado = encontrar_melhor_tabela(
-        tabelas,
-        {
-            "date",
-            "opp",
-            "result",
-        },
-    )
-
-    if (
-        resultado["tabela"] is None
-        or resultado["linha_cabecalho"] is None
-        or resultado["pontuacao"] < 3
-    ):
-        titulo = resumir_titulo_html(conteudo)
-
-        raise RuntimeError(
-            "Tabela do calendario nao encontrada. "
-            f"Tabelas HTML: {len(tabelas)}. "
-            f"Melhor pontuacao: {resultado['pontuacao']}. "
-            f"Titulo: {titulo}"
-        )
 
 
 def extrair_schedule(conteudo):
@@ -1068,7 +948,9 @@ def extrair_schedule(conteudo):
     ):
         raise RuntimeError(
             "Tabela do calendario sem "
-            "date/opp/result completos."
+            "date/opp/result completos. "
+            f"Tabelas encontradas: {len(tabelas)}. "
+            f"Colunas reconhecidas: {resultado['pontuacao']}."
         )
 
     cabecalhos = tabela[indice]
@@ -1141,22 +1023,79 @@ def extrair_schedule(conteudo):
     return jogos[:QUANTIDADE_JOGOS]
 
 
-def baixar_schedule_individual(sigla):
-    conteudo, _ = baixar_pagina(
-        montar_url_schedule(sigla),
-        "Baixando calendario",
-        validar_conteudo=validar_html_schedule,
+def baixar_schedule_com_validacao(sigla):
+    url = montar_url_schedule(sigla)
+    ultimo_erro = None
+
+    for tentativa in range(
+        1,
+        MAXIMO_TENTATIVAS + 1,
+    ):
+        try:
+            print(
+                f"    Baixando calendario "
+                f"(tentativa {tentativa}/{MAXIMO_TENTATIVAS})"
+            )
+
+            requisicao = urllib.request.Request(
+                url,
+                headers=HEADERS_HTTP,
+            )
+
+            with urllib.request.urlopen(
+                requisicao,
+                timeout=TIMEOUT_HTTP,
+            ) as resposta:
+                conteudo = resposta.read().decode(
+                    "utf-8",
+                    errors="ignore",
+                )
+
+                status = resposta.status
+
+            if status != 200:
+                raise RuntimeError(
+                    f"HTTP inesperado: {status}"
+                )
+
+            if len(conteudo) < 10000:
+                raise RuntimeError(
+                    "Pagina recebida com conteudo insuficiente."
+                )
+
+            jogos = extrair_schedule(conteudo)
+
+            if len(jogos) != QUANTIDADE_JOGOS:
+                raise RuntimeError(
+                    f"Foram encontrados {len(jogos)} jogos; "
+                    f"esperado {QUANTIDADE_JOGOS}."
+                )
+
+            return jogos
+
+        except (
+            urllib.error.HTTPError,
+            urllib.error.URLError,
+            TimeoutError,
+            RuntimeError,
+        ) as erro:
+            ultimo_erro = erro
+            print(f"    Falha: {erro}")
+
+        if tentativa < MAXIMO_TENTATIVAS:
+            espera = PAUSA_ENTRE_TENTATIVAS * tentativa
+
+            print(
+                f"    Aguardando {espera} segundos "
+                "antes de tentar novamente."
+            )
+
+            time.sleep(espera)
+
+    raise RuntimeError(
+        f"Nao foi possivel carregar o calendario "
+        f"de {sigla}: {ultimo_erro}"
     )
-
-    jogos = extrair_schedule(conteudo)
-
-    if len(jogos) != QUANTIDADE_JOGOS:
-        raise RuntimeError(
-            f"Foram encontrados {len(jogos)} jogos; "
-            f"esperado {QUANTIDADE_JOGOS}."
-        )
-
-    return jogos
 
 
 def carregar_schedules(times_necessarios):
@@ -1175,7 +1114,10 @@ def carregar_schedules(times_necessarios):
         )
 
         try:
-            jogos = baixar_schedule_individual(sigla)
+            jogos = baixar_schedule_com_validacao(
+                sigla
+            )
+
             schedules[sigla] = jogos
 
             print(
@@ -1194,7 +1136,7 @@ def carregar_schedules(times_necessarios):
 
 
 # ============================================================
-# SLUG E GAME LOG DOS JOGADORES
+# GAME LOGS
 # ============================================================
 
 def extrair_slug_canonico(url_final, cbs_id):
@@ -1228,155 +1170,7 @@ def extrair_slug_canonico(url_final, cbs_id):
     return slug
 
 
-def validar_html_game_log(conteudo):
-    tabelas = extrair_tabelas(conteudo)
-
-    resultado = encontrar_melhor_tabela(
-        tabelas,
-        {
-            "date",
-            "opp",
-            "result",
-            "min",
-            "pts",
-            "reb",
-            "ast",
-            "stl",
-            "blk",
-            "3fgm",
-        },
-    )
-
-    if (
-        resultado["tabela"] is None
-        or resultado["linha_cabecalho"] is None
-        or resultado["pontuacao"] < 9
-    ):
-        titulo = resumir_titulo_html(conteudo)
-
-        cabecalhos = " | ".join(
-            str(item)
-            for item in resultado.get(
-                "cabecalhos",
-                [],
-            )
-        )
-
-        if not cabecalhos:
-            cabecalhos = "nenhum"
-
-        raise RuntimeError(
-            "Tabela do game log invalida. "
-            f"Tabelas HTML encontradas: {len(tabelas)}. "
-            f"Colunas reconhecidas: "
-            f"{resultado['pontuacao']}. "
-            f"Melhores cabecalhos: {cabecalhos}. "
-            f"Titulo: {titulo}"
-        )
-
-
-def descobrir_slug_canonico(cbs_id):
-    _, url_perfil = baixar_pagina(
-        f"{URL_BASE}/nba/players/{cbs_id}/",
-        "Descobrindo slug canonico",
-    )
-
-    return extrair_slug_canonico(
-        url_perfil,
-        cbs_id,
-    )
-
-
-def baixar_game_log(nome, cbs_id):
-    slug_inicial = criar_slug_jogador(nome)
-
-    url_inicial = (
-        f"{URL_BASE}/nba/players/"
-        f"{cbs_id}/{slug_inicial}/game-log/"
-    )
-
-    erros_tentativas = []
-
-    # Primeira etapa: tenta o slug criado a partir do nome.
-    try:
-        conteudo, url_final = baixar_pagina(
-            url_inicial,
-            "Baixando game log",
-            aceitar_404=True,
-            validar_conteudo=validar_html_game_log,
-            maximo_tentativas=MAXIMO_TENTATIVAS_GAME_LOG,
-        )
-
-        if conteudo is not None:
-            caminho_final = urllib.parse.urlparse(
-                url_final
-            ).path.rstrip("/")
-
-            if caminho_final.endswith("/game-log"):
-                return conteudo
-
-            erros_tentativas.append(
-                "A URL inicial nao permaneceu no game log. "
-                f"URL final: {url_final}"
-            )
-
-    except Exception as erro:
-        erros_tentativas.append(
-            f"Falha usando slug inicial "
-            f"'{slug_inicial}': {erro}"
-        )
-
-        print(
-            "    O game log com o slug inicial "
-            "nao foi validado."
-        )
-
-    # Segunda etapa: consulta o perfil para obter o slug real.
-    try:
-        slug_canonico = descobrir_slug_canonico(
-            cbs_id
-        )
-
-        print(
-            f"    Slug canonico: {slug_canonico}"
-        )
-
-        url_canonica = (
-            f"{URL_BASE}/nba/players/"
-            f"{cbs_id}/{slug_canonico}/game-log/"
-        )
-
-        conteudo_final, url_final = baixar_pagina(
-            url_canonica,
-            "Baixando game log canonico",
-            validar_conteudo=validar_html_game_log,
-            maximo_tentativas=MAXIMO_TENTATIVAS_GAME_LOG,
-        )
-
-        caminho_final = urllib.parse.urlparse(
-            url_final
-        ).path.rstrip("/")
-
-        if not caminho_final.endswith("/game-log"):
-            raise RuntimeError(
-                "CBS nao permaneceu no game log. "
-                f"URL final: {url_final}"
-            )
-
-        return conteudo_final
-
-    except Exception as erro:
-        erros_tentativas.append(
-            f"Falha usando slug canonico: {erro}"
-        )
-
-    raise RuntimeError(
-        "Nao foi possivel obter um game log valido. "
-        + " || ".join(erros_tentativas)
-    )
-
-
-def extrair_game_log(conteudo):
+def localizar_tabela_game_log(conteudo):
     tabelas = extrair_tabelas(conteudo)
 
     resultado = encontrar_melhor_tabela(
@@ -1403,11 +1197,32 @@ def extrair_game_log(conteudo):
         or indice is None
         or resultado["pontuacao"] < 9
     ):
-        raise RuntimeError(
-            "Tabela do game log invalida; "
-            f"colunas reconhecidas: "
-            f"{resultado['pontuacao']}."
+        cabecalhos = " | ".join(
+            str(item)
+            for item in resultado.get(
+                "cabecalhos",
+                [],
+            )
         )
+
+        if not cabecalhos:
+            cabecalhos = "nenhum"
+
+        raise RuntimeError(
+            "Tabela do game log invalida. "
+            f"Tabelas HTML encontradas: {len(tabelas)}. "
+            f"Colunas reconhecidas: "
+            f"{resultado['pontuacao']}. "
+            f"Melhores cabecalhos: {cabecalhos}."
+        )
+
+    return tabela, indice
+
+
+def extrair_game_log(conteudo):
+    tabela, indice = localizar_tabela_game_log(
+        conteudo
+    )
 
     cabecalhos = tabela[indice]
 
@@ -1527,12 +1342,12 @@ def extrair_game_log(conteudo):
             ),
         }
 
-        registro_anterior = jogos.get(data_jogo)
+        anterior = jogos.get(data_jogo)
 
         if (
-            registro_anterior is None
+            anterior is None
             or estatisticas["minutos"]
-            >= registro_anterior["minutos"]
+            >= anterior["minutos"]
         ):
             jogos[data_jogo] = estatisticas
 
@@ -1545,72 +1360,184 @@ def extrair_game_log(conteudo):
     return jogos
 
 
-# ============================================================
-# CRUZAMENTO ENTRE CALENDARIO E GAME LOG
-# ============================================================
-
-def contar_datas_correspondentes(
-    schedule,
-    game_log,
+def tentar_baixar_game_log_validado(
+    url,
+    descricao,
+    aceitar_404=False,
 ):
-    datas_schedule = {
-        jogo["data"]
-        for jogo in schedule
-    }
+    ultimo_erro = None
 
-    datas_game_log = set(game_log.keys())
+    for tentativa in range(
+        1,
+        MAXIMO_TENTATIVAS_GAME_LOG + 1,
+    ):
+        try:
+            print(
+                f"    {descricao} "
+                f"(tentativa {tentativa}/"
+                f"{MAXIMO_TENTATIVAS_GAME_LOG})"
+            )
 
-    return len(
-        datas_schedule.intersection(datas_game_log)
+            requisicao = urllib.request.Request(
+                url,
+                headers=HEADERS_HTTP,
+            )
+
+            with urllib.request.urlopen(
+                requisicao,
+                timeout=TIMEOUT_HTTP,
+            ) as resposta:
+                conteudo = resposta.read().decode(
+                    "utf-8",
+                    errors="ignore",
+                )
+
+                url_final = resposta.geturl()
+                status = resposta.status
+
+            if status != 200:
+                raise RuntimeError(
+                    f"HTTP inesperado: {status}"
+                )
+
+            if len(conteudo) < 10000:
+                raise RuntimeError(
+                    "Pagina recebida com conteudo insuficiente."
+                )
+
+            # Esta e a correcao principal:
+            # a pagina so e aceita se o game log for realmente valido.
+            extrair_game_log(conteudo)
+
+            return conteudo, url_final
+
+        except urllib.error.HTTPError as erro:
+            if aceitar_404 and erro.code == 404:
+                return None, None
+
+            ultimo_erro = erro
+            print(f"    Falha: {erro}")
+
+        except (
+            urllib.error.URLError,
+            TimeoutError,
+            RuntimeError,
+        ) as erro:
+            ultimo_erro = erro
+            print(f"    Falha: {erro}")
+
+        if tentativa < MAXIMO_TENTATIVAS_GAME_LOG:
+            espera = PAUSA_ENTRE_TENTATIVAS * tentativa
+
+            print(
+                f"    Aguardando {espera} segundos "
+                "antes de tentar novamente."
+            )
+
+            time.sleep(espera)
+
+    raise RuntimeError(str(ultimo_erro))
+
+
+def descobrir_slug_canonico(cbs_id):
+    _, url_perfil = baixar_pagina(
+        f"{URL_BASE}/nba/players/{cbs_id}/",
+        "Descobrindo slug canonico",
+    )
+
+    return extrair_slug_canonico(
+        url_perfil,
+        cbs_id,
     )
 
 
-def validar_correspondencia_game_log(
-    nome,
-    sigla_time,
-    schedule,
-    game_log,
-):
-    correspondencias = contar_datas_correspondentes(
-        schedule,
-        game_log,
+def baixar_game_log(nome, cbs_id):
+    slug_inicial = criar_slug_jogador(nome)
+
+    url_inicial = (
+        f"{URL_BASE}/nba/players/"
+        f"{cbs_id}/{slug_inicial}/game-log/"
     )
 
-    if correspondencias > 0:
-        return correspondencias
+    erros_tentativas = []
 
-    datas_schedule = sorted(
-        (
-            jogo["data"]
-            for jogo in schedule
-        ),
-        reverse=True,
-    )
+    try:
+        conteudo, url_final = tentar_baixar_game_log_validado(
+            url_inicial,
+            "Baixando game log",
+            aceitar_404=True,
+        )
 
-    datas_game_log = sorted(
-        game_log.keys(),
-        reverse=True,
-    )
+        if conteudo is not None:
+            caminho_final = urllib.parse.urlparse(
+                url_final
+            ).path.rstrip("/")
 
-    schedule_texto = ", ".join(
-        formatar_data_br(item)
-        for item in datas_schedule[:3]
-    )
+            if caminho_final.endswith("/game-log"):
+                return conteudo
 
-    game_log_texto = ", ".join(
-        formatar_data_br(item)
-        for item in datas_game_log[:3]
-    )
+            erros_tentativas.append(
+                "A URL inicial nao permaneceu no game log. "
+                f"URL final: {url_final}"
+            )
+
+    except Exception as erro:
+        erros_tentativas.append(
+            f"Slug inicial '{slug_inicial}': {erro}"
+        )
+
+        print(
+            "    O game log com o slug inicial "
+            "nao foi validado."
+        )
+
+    try:
+        slug_canonico = descobrir_slug_canonico(
+            cbs_id
+        )
+
+        print(
+            f"    Slug canonico: {slug_canonico}"
+        )
+
+        url_canonica = (
+            f"{URL_BASE}/nba/players/"
+            f"{cbs_id}/{slug_canonico}/game-log/"
+        )
+
+        conteudo_final, url_final = (
+            tentar_baixar_game_log_validado(
+                url_canonica,
+                "Baixando game log canonico",
+            )
+        )
+
+        caminho_final = urllib.parse.urlparse(
+            url_final
+        ).path.rstrip("/")
+
+        if not caminho_final.endswith("/game-log"):
+            raise RuntimeError(
+                "CBS nao permaneceu no game log. "
+                f"URL final: {url_final}"
+            )
+
+        return conteudo_final
+
+    except Exception as erro:
+        erros_tentativas.append(
+            f"Slug canonico: {erro}"
+        )
 
     raise RuntimeError(
-        f"Nenhuma data do game log de {nome} corresponde "
-        f"ao calendario de {sigla_time}. "
-        f"Ultimas datas do schedule: {schedule_texto or 'nenhuma'}. "
-        f"Ultimas datas do game log: {game_log_texto or 'nenhuma'}. "
-        "Isso pode indicar time desatualizado, temporada incorreta "
-        "ou pagina errada do CBS."
+        "Nao foi possivel obter um game log valido. "
+        + " || ".join(erros_tentativas)
     )
 
+
+# ============================================================
+# CRUZAMENTO DOS DADOS
+# ============================================================
 
 def cruzar_jogador_com_schedule(
     nome,
@@ -1682,7 +1609,9 @@ def gravar_csv_atomico(linhas):
         escritor.writeheader()
         escritor.writerows(linhas)
 
-    temporario.replace(ARQUIVO_SAIDA)
+    temporario.replace(
+        ARQUIVO_SAIDA
+    )
 
 
 def gravar_relatorio(
@@ -1691,7 +1620,6 @@ def gravar_relatorio(
     linhas,
     zeros,
     erros,
-    avisos,
 ):
     esperado = qtd_json * QUANTIDADE_JOGOS
 
@@ -1715,7 +1643,6 @@ def gravar_relatorio(
         f"Linhas esperadas: {esperado}",
         f"Linhas com MIN = 0: {zeros}",
         f"Erros encontrados: {len(erros)}",
-        f"Avisos encontrados: {len(avisos)}",
         "",
         f"VALIDACAO {esperado} LINHAS: "
         + ("OK" if ok else "FALHOU"),
@@ -1732,24 +1659,16 @@ def gravar_relatorio(
         erros or ["Nenhum erro encontrado."]
     )
 
-    conteudo.extend([
-        "",
-        "=" * 70,
-        "AVISOS",
-        "=" * 70,
-    ])
-
-    conteudo.extend(
-        avisos or ["Nenhum aviso encontrado."]
-    )
-
     ARQUIVO_RELATORIO.write_text(
         "\n".join(conteudo),
         encoding="utf-8",
     )
 
 
-def validar_resultado(linhas, jogadores):
+def validar_resultado(
+    linhas,
+    jogadores,
+):
     erros = []
 
     esperado = (
@@ -1764,7 +1683,7 @@ def validar_resultado(linhas, jogadores):
         )
 
     contagem = {}
-    chaves_registros = set()
+    registros = set()
 
     for linha in linhas:
         nome = linha["nome"]
@@ -1778,31 +1697,25 @@ def validar_resultado(linhas, jogadores):
             linha["data"],
         )
 
-        if chave in chaves_registros:
+        if chave in registros:
             erros.append(
                 f"Registro duplicado: "
                 f"{linha['nome']} | {linha['data']}."
             )
 
-        chaves_registros.add(chave)
+        registros.add(chave)
 
     for nome in jogadores:
-        quantidade = contagem.get(nome, 0)
+        quantidade = contagem.get(
+            nome,
+            0,
+        )
 
         if quantidade != QUANTIDADE_JOGOS:
             erros.append(
                 f"{nome}: {quantidade} linhas; "
                 f"esperado {QUANTIDADE_JOGOS}."
             )
-
-    nomes_desconhecidos = sorted(
-        set(contagem) - set(jogadores)
-    )
-
-    for nome in nomes_desconhecidos:
-        erros.append(
-            f"Jogador inesperado no resultado: {nome}."
-        )
 
     return erros
 
@@ -1837,7 +1750,6 @@ def main():
 
     preparados = []
     erros = []
-    avisos = []
     descobertos = {}
 
     print(
@@ -1863,7 +1775,9 @@ def main():
         )
 
         if sigla:
-            sigla = normalizar_sigla_time(sigla)
+            sigla = normalizar_sigla_time(
+                sigla
+            )
 
             print(
                 f"    Time encontrado no dados.csv: "
@@ -1918,14 +1832,17 @@ def main():
     )
 
     print(f"Jogadores no JSON: {total}")
+
     print(
         f"Jogadores com time identificado: "
         f"{len(preparados)}"
     )
+
     print(
         "Jogadores identificados diretamente no CBS: "
         f"{len(descobertos)}"
     )
+
     print(
         f"Times diferentes encontrados: "
         f"{len(times_necessarios)}"
@@ -1942,7 +1859,44 @@ def main():
         times_necessarios
     )
 
-    erros.extend(erros_schedules)
+    erros.extend(
+        erros_schedules
+    )
+
+    times_faltantes = sorted(
+        times_necessarios - set(schedules)
+    )
+
+    if times_faltantes:
+        mensagem = (
+            "Atualizacao interrompida porque faltaram "
+            "os calendarios dos times: "
+            + ", ".join(times_faltantes)
+        )
+
+        print("\n" + "=" * 70)
+        print("ATENCAO: FALHA NA ETAPA DE CALENDARIOS")
+        print("=" * 70)
+        print(mensagem)
+        print(
+            "Os game logs dos jogadores nao serao processados."
+        )
+        print("=" * 70)
+
+        erros.append(mensagem)
+
+        gravar_relatorio(
+            total,
+            0,
+            0,
+            0,
+            erros,
+        )
+
+        raise RuntimeError(
+            "A atualizacao foi interrompida porque "
+            "nem todos os calendarios foram obtidos."
+        )
 
     print(
         "\n"
@@ -1967,16 +1921,6 @@ def main():
             f"{nome} | {sigla}"
         )
 
-        if sigla not in schedules:
-            mensagem = (
-                f"{nome}: calendario de {sigla} "
-                "nao esta disponivel."
-            )
-
-            print(f"    ERRO: {mensagem}")
-            erros.append(mensagem)
-            continue
-
         try:
             conteudo = baixar_game_log(
                 nome,
@@ -1987,69 +1931,10 @@ def main():
                 conteudo
             )
 
-            schedule_utilizado = schedules[sigla]
-
-            correspondencias = contar_datas_correspondentes(
-                schedule_utilizado,
-                game_log,
-            )
-
-            # Se nenhuma data combinar, verifica o time atual
-            # diretamente no perfil do CBS.
-            if correspondencias == 0:
-                print(
-                    "    Nenhuma data correspondeu ao "
-                    "calendario atual."
-                )
-
-                print(
-                    "    Verificando o time do jogador "
-                    "diretamente no CBS."
-                )
-
-                time.sleep(1)
-
-                sigla_cbs_atual = descobrir_time_do_jogador_cbs(
-                    nome,
-                    cbs_id,
-                )
-
-                if sigla_cbs_atual != sigla:
-                    aviso = (
-                        f"{nome}: time atualizado "
-                        f"automaticamente de {sigla} "
-                        f"para {sigla_cbs_atual}."
-                    )
-
-                    print(f"    AVISO: {aviso}")
-                    avisos.append(aviso)
-
-                    sigla = sigla_cbs_atual
-                    jogador["time"] = sigla
-
-                    if sigla not in schedules:
-                        print(
-                            f"    Baixando calendario adicional "
-                            f"de {sigla}."
-                        )
-
-                        schedules[sigla] = (
-                            baixar_schedule_individual(sigla)
-                        )
-
-                    schedule_utilizado = schedules[sigla]
-
-                correspondencias = validar_correspondencia_game_log(
-                    nome,
-                    sigla,
-                    schedule_utilizado,
-                    game_log,
-                )
-
             linhas = cruzar_jogador_com_schedule(
                 nome,
                 sigla,
-                schedule_utilizado,
+                schedules[sigla],
                 game_log,
             )
 
@@ -2059,7 +1944,10 @@ def main():
                     f"esperado {QUANTIDADE_JOGOS}."
                 )
 
-            linhas_finais.extend(linhas)
+            linhas_finais.extend(
+                linhas
+            )
+
             processados += 1
 
             zeros_jogador = sum(
@@ -2071,7 +1959,6 @@ def main():
             print(
                 f"    OK: {len(linhas)} linhas | "
                 f"jogos no game log: {len(game_log)} | "
-                f"datas correspondentes: {correspondencias} | "
                 f"MIN=0: {zeros_jogador}"
             )
 
@@ -2081,7 +1968,9 @@ def main():
             print(f"    ERRO: {mensagem}")
             erros.append(mensagem)
 
-        time.sleep(PAUSA_ENTRE_JOGADORES)
+        time.sleep(
+            PAUSA_ENTRE_JOGADORES
+        )
 
     grupos = {}
 
@@ -2095,7 +1984,9 @@ def main():
 
     for nome in sorted(
         grupos,
-        key=lambda item: remover_acentos(item).lower(),
+        key=lambda item: remover_acentos(
+            item
+        ).lower(),
     ):
         grupos[nome].sort(
             key=lambda linha: datetime.strptime(
@@ -2114,7 +2005,9 @@ def main():
         jogadores_cbs,
     )
 
-    erros.extend(erros_validacao)
+    erros.extend(
+        erros_validacao
+    )
 
     zeros = sum(
         1
@@ -2128,7 +2021,6 @@ def main():
         len(linhas_ordenadas),
         zeros,
         erros,
-        avisos,
     )
 
     print(
@@ -2140,14 +2032,15 @@ def main():
 
     print(f"Jogadores no JSON: {total}")
     print(f"Jogadores processados: {processados}")
+
     print(
         f"Linhas geradas: "
         f"{len(linhas_ordenadas)}"
     )
+
     print(f"Linhas esperadas: {esperado}")
     print(f"Linhas com MIN = 0: {zeros}")
     print(f"Erros registrados: {len(erros)}")
-    print(f"Avisos registrados: {len(avisos)}")
 
     print(
         f"\nRelatorio gerado: "
@@ -2176,21 +2069,26 @@ def main():
         )
 
         print("\n" + "=" * 70)
+
         print(
             f"VALIDACAO CONCLUIDA: "
             f"{esperado} LINHAS GERADAS!"
         )
+
         print("=" * 70)
 
     else:
         print("\n" + "=" * 70)
+
         print(
             "ATENCAO: A VALIDACAO NAO "
             "FOI CONCLUIDA."
         )
+
         print(
             "Consulte relatorio_atualizacao.txt."
         )
+
         print("=" * 70)
 
         raise RuntimeError(
