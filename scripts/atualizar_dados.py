@@ -1502,6 +1502,41 @@ def baixar_game_log(nome, cbs_id):
             "nao foi validado."
         )
 
+    # Primeiro tenta novamente o mesmo slug diretamente.
+    # Isso evita depender da pagina sem slug, que pode retornar 404.
+    print(
+        f"    Tentando novamente com o slug: "
+        f"{slug_inicial}"
+    )
+
+    try:
+        conteudo_final, url_final = (
+            tentar_baixar_game_log_validado(
+                url_inicial,
+                "Baixando game log pelo slug conhecido",
+                aceitar_404=False,
+            )
+        )
+
+        caminho_final = urllib.parse.urlparse(
+            url_final
+        ).path.rstrip("/")
+
+        if caminho_final.endswith("/game-log"):
+            return conteudo_final
+
+        raise RuntimeError(
+            "CBS nao permaneceu no game log. "
+            f"URL final: {url_final}"
+        )
+
+    except Exception as erro:
+        erros_tentativas.append(
+            f"Nova tentativa com slug inicial "
+            f"'{slug_inicial}': {erro}"
+        )
+
+    # Somente depois tenta descobrir outro slug pelo perfil.
     try:
         slug_canonico = descobrir_slug_canonico(
             cbs_id
@@ -1520,6 +1555,7 @@ def baixar_game_log(nome, cbs_id):
             tentar_baixar_game_log_validado(
                 url_canonica,
                 "Baixando game log canonico",
+                aceitar_404=False,
             )
         )
 
