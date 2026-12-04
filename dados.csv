@@ -37,7 +37,7 @@ Ace Bailey;UTA;20/11/2026;Phoenix;24;7;7;1;0;0;1
 Ace Bailey;UTA;18/11/2026;L.A. Lakers;27;19;8;3;2;1;0
 Ace Bailey;UTA;17/11/2026;L.A. Clippers;23;5;1;4;1;3;0
 Ace Bailey;UTA;15/11/2026;San Antonio;30;7;8;4;1;0;0
-Ace Bailey;UTA;13/11/2026;Houston;35;21;3;1;3;0;0
+Ace Bailey;UTA;03/12/2026;Portland;38;13;8;4;1;3;1
 Ace Bailey;UTA;01/12/2026;Golden St.;34;26;6;0;3;3;1
 AJ Dybantsa;WAS;12/11/2026;Detroit;44;5;8;4;1;1;1
 AJ Dybantsa;WAS;30/11/2026;Charlotte;33;17;6;4;2;0;0
@@ -48,7 +48,7 @@ AJ Dybantsa;WAS;20/11/2026;Chicago;37;20;10;6;2;2;1
 AJ Dybantsa;WAS;18/11/2026;Toronto;38;23;12;2;0;1;0
 AJ Dybantsa;WAS;16/11/2026;Memphis;32;21;5;3;1;3;0
 AJ Dybantsa;WAS;15/11/2026;Houston;30;16;7;1;2;1;0
-AJ Dybantsa;WAS;11/11/2026;Indiana;34;13;4;2;0;1;1
+AJ Dybantsa;WAS;03/12/2026;Miami;35;25;14;3;1;1;0
 Ajay Mitchell;OKC;30/11/2026;Brooklyn;35;16;6;7;1;1;1
 Ajay Mitchell;OKC;28/11/2026;Milwaukee;33;24;4;6;2;1;0
 Ajay Mitchell;OKC;25/11/2026;Minnesota;31;25;3;3;2;1;0
@@ -78,7 +78,7 @@ Alex Sarr;WAS;20/11/2026;Chicago;20;3;3;0;1;1;1
 Alex Sarr;WAS;18/11/2026;Toronto;22;13;2;3;3;0;3
 Alex Sarr;WAS;16/11/2026;Memphis;31;6;4;1;1;0;2
 Alex Sarr;WAS;15/11/2026;Houston;27;25;9;2;3;0;3
-Alex Sarr;WAS;11/11/2026;Indiana;25;5;8;0;1;0;0
+Alex Sarr;WAS;03/12/2026;Miami;29;4;6;2;1;1;0
 Alperen Sengun;HOU;30/11/2026;L.A. Lakers;36;27;3;8;1;1;2
 Alperen Sengun;HOU;28/11/2026;Philadelphia;31;21;7;4;0;0;0
 Alperen Sengun;HOU;25/11/2026;Phoenix;32;23;11;11;3;0;0
@@ -127,7 +127,7 @@ Andrew Wiggins;MIA;18/11/2026;Milwaukee;26;11;2;2;1;1;0
 Andrew Wiggins;MIA;16/11/2026;Houston;34;17;5;1;3;1;3
 Andrew Wiggins;MIA;14/11/2026;Detroit;23;10;2;1;0;1;1
 Andrew Wiggins;MIA;13/11/2026;Cleveland;32;8;3;4;1;0;0
-Andrew Wiggins;MIA;10/11/2026;Utah;19;13;0;0;2;0;0
+Andrew Wiggins;MIA;03/12/2026;Washington;18;8;1;0;1;1;2
 Andrew Wiggins;MIA;01/12/2026;Atlanta;23;5;4;1;1;1;0
 Anfernee Simons;PHI;28/11/2026;Houston;18;9;1;0;3;0;0
 Anfernee Simons;PHI;27/11/2026;Indiana;25;19;2;3;5;1;0
@@ -158,7 +158,7 @@ Anthony Davis;WAS;20/11/2026;Chicago;34;36;11;3;0;0;0
 Anthony Davis;WAS;18/11/2026;Toronto;34;25;14;2;2;1;2
 Anthony Davis;WAS;16/11/2026;Memphis;35;23;4;0;0;1;2
 Anthony Davis;WAS;15/11/2026;Houston;31;14;8;5;0;1;2
-Anthony Davis;WAS;11/11/2026;Indiana;34;21;13;0;0;1;2
+Anthony Davis;WAS;03/12/2026;Miami;37;19;14;4;0;1;3
 Anthony Edwards;MIN;29/11/2026;Sacramento;0;0;0;0;0;0;0
 Anthony Edwards;MIN;27/11/2026;Memphis;0;0;0;0;0;0;0
 Anthony Edwards;MIN;25/11/2026;Oklahoma City;0;0;0;0;0;0;0
@@ -207,7 +207,7 @@ Bam Adebayo;MIA;18/11/2026;Milwaukee;30;26;4;2;3;2;0
 Bam Adebayo;MIA;16/11/2026;Houston;16;4;1;2;0;2;0
 Bam Adebayo;MIA;14/11/2026;Detroit;36;20;5;4;1;3;2
 Bam Adebayo;MIA;13/11/2026;Cleveland;38;37;14;3;2;0;0
-Bam Adebayo;MIA;10/11/2026;Utah;37;11;8;4;0;3;2
+Bam Adebayo;MIA;03/12/2026;Washington;35;23;13;9;2;1;0
 Bam Adebayo;MIA;01/12/2026;Atlanta;36;8;10;5;0;0;0
 Bennedict Mathurin;NOP;30/11/2026;Sacramento;6;0;0;0;0;0;0
 Bennedict Mathurin;NOP;29/11/2026;Portland;0;0;0;0;0;0;0
@@ -228,7 +228,7 @@ Bilal Coulibaly;WAS;20/11/2026;Chicago;24;2;5;0;0;2;2
 Bilal Coulibaly;WAS;18/11/2026;Toronto;26;3;8;2;0;0;1
 Bilal Coulibaly;WAS;16/11/2026;Memphis;16;11;5;0;1;0;0
 Bilal Coulibaly;WAS;15/11/2026;Houston;21;9;2;0;1;1;2
-Bilal Coulibaly;WAS;11/11/2026;Indiana;25;5;6;2;0;1;1
+Bilal Coulibaly;WAS;03/12/2026;Miami;19;0;1;2;0;0;1
 Bones Hyland;MIN;29/11/2026;Sacramento;24;15;4;4;3;0;0
 Bones Hyland;MIN;27/11/2026;Memphis;28;16;4;4;4;0;0
 Bones Hyland;MIN;25/11/2026;Oklahoma City;17;9;1;2;1;1;2
@@ -297,7 +297,7 @@ Caleb Wilson;CHI;20/11/2026;Washington;0;0;0;0;0;0;0
 Caleb Wilson;CHI;18/11/2026;Brooklyn;0;0;0;0;0;0;0
 Caleb Wilson;CHI;16/11/2026;Cleveland;0;0;0;0;0;0;0
 Caleb Wilson;CHI;14/11/2026;Minnesota;0;0;0;0;0;0;0
-Caleb Wilson;CHI;13/11/2026;Atlanta;0;0;0;0;0;0;0
+Caleb Wilson;CHI;03/12/2026;Cleveland;0;0;0;0;0;0;0
 Caleb Wilson;CHI;01/12/2026;New York;0;0;0;0;0;0;0
 Cam Spencer;MEM;29/11/2026;L.A. Lakers;26;6;4;6;1;0;0
 Cam Spencer;MEM;27/11/2026;Minnesota;28;16;6;4;2;3;2
@@ -437,7 +437,7 @@ Damian Lillard;POR;21/11/2026;New York;33;15;3;3;1;0;1
 Damian Lillard;POR;19/11/2026;Milwaukee;35;33;6;0;5;0;0
 Damian Lillard;POR;17/11/2026;Minnesota;31;25;3;5;5;1;0
 Damian Lillard;POR;16/11/2026;Minnesota;24;9;2;4;2;0;1
-Damian Lillard;POR;13/11/2026;Sacramento;33;29;2;6;6;0;0
+Damian Lillard;POR;03/12/2026;Utah;0;0;0;0;0;0;0
 Damian Lillard;POR;01/12/2026;Minnesota;0;0;0;0;0;0;0
 Daniss Jenkins;DET;30/11/2026;Denver;33;4;4;2;0;1;0
 Daniss Jenkins;DET;29/11/2026;Orlando;34;9;4;4;1;0;0
@@ -487,7 +487,7 @@ Darryn Peterson;UTA;20/11/2026;Phoenix;32;20;10;8;0;2;1
 Darryn Peterson;UTA;18/11/2026;L.A. Lakers;19;11;1;3;1;0;0
 Darryn Peterson;UTA;17/11/2026;L.A. Clippers;31;13;5;2;2;1;0
 Darryn Peterson;UTA;15/11/2026;San Antonio;34;17;5;4;3;1;1
-Darryn Peterson;UTA;13/11/2026;Houston;34;28;7;2;4;2;1
+Darryn Peterson;UTA;03/12/2026;Portland;37;22;2;3;1;1;6
 Darryn Peterson;UTA;01/12/2026;Golden St.;40;19;5;4;2;2;2
 Davion Mitchell;MIA;29/11/2026;Cleveland;37;14;1;9;1;1;0
 Davion Mitchell;MIA;27/11/2026;New York;36;12;1;9;1;2;0
@@ -497,7 +497,7 @@ Davion Mitchell;MIA;18/11/2026;Milwaukee;36;24;2;6;6;0;1
 Davion Mitchell;MIA;16/11/2026;Houston;33;16;3;10;1;4;0
 Davion Mitchell;MIA;14/11/2026;Detroit;32;15;4;9;3;2;2
 Davion Mitchell;MIA;13/11/2026;Cleveland;39;22;5;17;3;0;1
-Davion Mitchell;MIA;10/11/2026;Utah;38;19;5;8;3;2;0
+Davion Mitchell;MIA;03/12/2026;Washington;37;16;2;12;2;2;1
 Davion Mitchell;MIA;01/12/2026;Atlanta;37;16;2;9;3;1;1
 Day'Ron Sharpe;BRK;30/11/2026;Oklahoma City;28;15;6;0;0;0;2
 Day'Ron Sharpe;BRK;28/11/2026;Charlotte;29;19;12;5;1;3;1
@@ -557,7 +557,7 @@ Deni Avdija;POR;21/11/2026;New York;36;20;9;5;2;0;2
 Deni Avdija;POR;19/11/2026;Milwaukee;0;0;0;0;0;0;0
 Deni Avdija;POR;17/11/2026;Minnesota;0;0;0;0;0;0;0
 Deni Avdija;POR;16/11/2026;Minnesota;30;27;8;4;3;1;1
-Deni Avdija;POR;13/11/2026;Sacramento;35;34;6;4;3;0;1
+Deni Avdija;POR;03/12/2026;Utah;33;27;8;10;3;0;1
 Deni Avdija;POR;01/12/2026;Minnesota;35;20;15;7;0;1;2
 Dennis Schroder;CHO;12/11/2026;Phoenix;0;0;0;0;0;0;0
 Dennis Schroder;CHO;30/11/2026;Washington;0;0;0;0;0;0;0
@@ -657,7 +657,7 @@ Donovan Clingan;POR;21/11/2026;New York;31;22;13;4;3;1;1
 Donovan Clingan;POR;19/11/2026;Milwaukee;26;7;13;2;0;1;1
 Donovan Clingan;POR;17/11/2026;Minnesota;32;12;12;5;0;1;1
 Donovan Clingan;POR;16/11/2026;Minnesota;22;10;10;1;0;1;5
-Donovan Clingan;POR;13/11/2026;Sacramento;27;13;11;2;1;2;2
+Donovan Clingan;POR;03/12/2026;Utah;31;13;14;1;0;0;2
 Donovan Clingan;POR;01/12/2026;Minnesota;35;17;13;3;0;1;3
 Donovan Mitchell;CLE;29/11/2026;Miami;35;27;4;9;2;5;0
 Donovan Mitchell;CLE;25/11/2026;New York;34;30;4;4;1;4;2
@@ -667,7 +667,7 @@ Donovan Mitchell;CLE;18/11/2026;Memphis;35;34;4;3;2;1;0
 Donovan Mitchell;CLE;16/11/2026;Chicago;36;39;4;4;2;3;0
 Donovan Mitchell;CLE;14/11/2026;Dallas;0;0;0;0;0;0;0
 Donovan Mitchell;CLE;13/11/2026;Miami;33;25;4;7;5;0;0
-Donovan Mitchell;CLE;11/11/2026;New York;36;23;7;6;2;2;1
+Donovan Mitchell;CLE;03/12/2026;Chicago;36;22;6;4;2;3;1
 Donovan Mitchell;CLE;01/12/2026;Indiana;36;27;1;3;1;1;0
 Dorian Finney-Smith;ATL;29/11/2026;New York;4;2;1;0;0;2;0
 Dorian Finney-Smith;ATL;27/11/2026;Boston;0;0;0;0;0;0;0
@@ -737,7 +737,7 @@ Evan Mobley;CLE;18/11/2026;Memphis;0;0;0;0;0;0;0
 Evan Mobley;CLE;16/11/2026;Chicago;0;0;0;0;0;0;0
 Evan Mobley;CLE;14/11/2026;Dallas;0;0;0;0;0;0;0
 Evan Mobley;CLE;13/11/2026;Miami;0;0;0;0;0;0;0
-Evan Mobley;CLE;11/11/2026;New York;33;10;5;3;0;0;1
+Evan Mobley;CLE;03/12/2026;Chicago;0;0;0;0;0;0;0
 Evan Mobley;CLE;01/12/2026;Indiana;0;0;0;0;0;0;0
 Franz Wagner;ORL;29/11/2026;Detroit;37;31;6;7;1;2;0
 Franz Wagner;ORL;28/11/2026;Washington;30;23;4;6;1;0;0
@@ -767,7 +767,7 @@ Giannis Antetokounmpo;MIA;18/11/2026;Milwaukee;32;27;14;9;0;1;1
 Giannis Antetokounmpo;MIA;16/11/2026;Houston;29;20;13;6;0;1;3
 Giannis Antetokounmpo;MIA;14/11/2026;Detroit;31;34;14;8;1;1;3
 Giannis Antetokounmpo;MIA;13/11/2026;Cleveland;31;37;9;2;1;0;1
-Giannis Antetokounmpo;MIA;10/11/2026;Utah;31;30;11;4;1;0;0
+Giannis Antetokounmpo;MIA;03/12/2026;Washington;34;29;13;3;1;0;2
 Giannis Antetokounmpo;MIA;01/12/2026;Atlanta;32;27;9;5;2;1;0
 Grayson Allen;CHO;12/11/2026;Phoenix;34;14;4;6;4;1;0
 Grayson Allen;CHO;30/11/2026;Washington;26;11;3;3;3;0;0
@@ -847,7 +847,7 @@ Ja Morant;POR;21/11/2026;New York;0;0;0;0;0;0;0
 Ja Morant;POR;19/11/2026;Milwaukee;0;0;0;0;0;0;0
 Ja Morant;POR;17/11/2026;Minnesota;0;0;0;0;0;0;0
 Ja Morant;POR;16/11/2026;Minnesota;0;0;0;0;0;0;0
-Ja Morant;POR;13/11/2026;Sacramento;0;0;0;0;0;0;0
+Ja Morant;POR;03/12/2026;Utah;26;14;1;4;2;0;0
 Ja Morant;POR;01/12/2026;Minnesota;29;12;4;3;1;0;1
 Ja'Kobe Walter;TOR;12/11/2026;Philadelphia;32;6;5;0;1;1;0
 Ja'Kobe Walter;TOR;29/11/2026;Denver;36;15;4;2;3;0;0
@@ -877,7 +877,7 @@ Jaden Ivey;CHI;20/11/2026;Washington;0;0;0;0;0;0;0
 Jaden Ivey;CHI;18/11/2026;Brooklyn;0;0;0;0;0;0;0
 Jaden Ivey;CHI;16/11/2026;Cleveland;0;0;0;0;0;0;0
 Jaden Ivey;CHI;14/11/2026;Minnesota;0;0;0;0;0;0;0
-Jaden Ivey;CHI;13/11/2026;Atlanta;0;0;0;0;0;0;0
+Jaden Ivey;CHI;03/12/2026;Cleveland;0;0;0;0;0;0;0
 Jaden Ivey;CHI;01/12/2026;New York;0;0;0;0;0;0;0
 Jaden McDaniels;MIN;29/11/2026;Sacramento;29;6;3;2;0;2;1
 Jaden McDaniels;MIN;27/11/2026;Memphis;29;13;8;2;1;2;2
@@ -947,7 +947,7 @@ Jalen Smith;CHI;20/11/2026;Washington;0;0;0;0;0;0;0
 Jalen Smith;CHI;18/11/2026;Brooklyn;21;14;6;3;2;1;0
 Jalen Smith;CHI;16/11/2026;Cleveland;28;17;11;3;3;2;2
 Jalen Smith;CHI;14/11/2026;Minnesota;0;0;0;0;0;0;0
-Jalen Smith;CHI;13/11/2026;Atlanta;32;15;12;3;1;3;0
+Jalen Smith;CHI;03/12/2026;Cleveland;26;13;10;4;2;1;1
 Jalen Smith;CHI;01/12/2026;New York;31;26;1;4;6;0;0
 Jalen Suggs;ORL;29/11/2026;Detroit;33;11;8;6;3;4;0
 Jalen Suggs;ORL;28/11/2026;Washington;28;11;8;11;2;1;0
@@ -997,7 +997,7 @@ James Harden;CLE;18/11/2026;Memphis;36;14;6;9;3;0;1
 James Harden;CLE;16/11/2026;Chicago;34;9;4;10;2;1;0
 James Harden;CLE;14/11/2026;Dallas;0;0;0;0;0;0;0
 James Harden;CLE;13/11/2026;Miami;35;20;6;8;2;3;1
-James Harden;CLE;11/11/2026;New York;33;32;2;4;5;2;0
+James Harden;CLE;03/12/2026;Chicago;32;19;5;9;4;1;0
 James Harden;CLE;01/12/2026;Indiana;0;0;0;0;0;0;0
 Jarace Walker;IND;28/11/2026;Chicago;10;3;0;1;1;0;0
 Jarace Walker;IND;27/11/2026;Philadelphia;15;6;5;3;0;0;0
@@ -1027,7 +1027,7 @@ Jaren Jackson Jr.;UTA;20/11/2026;Phoenix;0;0;0;0;0;0;0
 Jaren Jackson Jr.;UTA;18/11/2026;L.A. Lakers;0;0;0;0;0;0;0
 Jaren Jackson Jr.;UTA;17/11/2026;L.A. Clippers;0;0;0;0;0;0;0
 Jaren Jackson Jr.;UTA;15/11/2026;San Antonio;0;0;0;0;0;0;0
-Jaren Jackson Jr.;UTA;13/11/2026;Houston;0;0;0;0;0;0;0
+Jaren Jackson Jr.;UTA;03/12/2026;Portland;0;0;0;0;0;0;0
 Jaren Jackson Jr.;UTA;01/12/2026;Golden St.;0;0;0;0;0;0;0
 Jarrett Allen;CLE;29/11/2026;Miami;33;21;11;2;0;3;1
 Jarrett Allen;CLE;25/11/2026;New York;32;10;5;1;0;2;0
@@ -1037,7 +1037,7 @@ Jarrett Allen;CLE;18/11/2026;Memphis;30;19;9;4;0;1;0
 Jarrett Allen;CLE;16/11/2026;Chicago;30;13;14;3;0;1;1
 Jarrett Allen;CLE;14/11/2026;Dallas;0;0;0;0;0;0;0
 Jarrett Allen;CLE;13/11/2026;Miami;32;9;8;1;0;1;1
-Jarrett Allen;CLE;11/11/2026;New York;32;11;14;3;0;1;1
+Jarrett Allen;CLE;03/12/2026;Chicago;32;22;12;1;0;0;2
 Jarrett Allen;CLE;01/12/2026;Indiana;32;9;12;3;0;1;1
 Jaylen Brown;PHI;28/11/2026;Houston;0;0;0;0;0;0;0
 Jaylen Brown;PHI;27/11/2026;Indiana;0;0;0;0;0;0;0
@@ -1137,7 +1137,7 @@ Jordan Hawkins;CHI;20/11/2026;Washington;0;0;0;0;0;0;0
 Jordan Hawkins;CHI;18/11/2026;Brooklyn;0;0;0;0;0;0;0
 Jordan Hawkins;CHI;16/11/2026;Cleveland;4;0;0;1;0;0;0
 Jordan Hawkins;CHI;14/11/2026;Minnesota;0;0;0;0;0;0;0
-Jordan Hawkins;CHI;13/11/2026;Atlanta;0;0;0;0;0;0;0
+Jordan Hawkins;CHI;03/12/2026;Cleveland;21;0;1;2;0;0;0
 Jordan Hawkins;CHI;01/12/2026;New York;31;18;4;3;5;2;0
 Jordan Poole;NOP;30/11/2026;Sacramento;19;10;2;3;2;1;0
 Jordan Poole;NOP;29/11/2026;Portland;24;23;1;0;3;1;0
@@ -1157,7 +1157,7 @@ Josh Giddey;CHI;20/11/2026;Washington;23;2;6;7;0;0;0
 Josh Giddey;CHI;18/11/2026;Brooklyn;28;18;14;9;1;1;0
 Josh Giddey;CHI;16/11/2026;Cleveland;24;4;4;8;1;0;1
 Josh Giddey;CHI;14/11/2026;Minnesota;26;8;8;5;2;0;1
-Josh Giddey;CHI;13/11/2026;Atlanta;39;15;10;14;3;0;3
+Josh Giddey;CHI;03/12/2026;Cleveland;26;12;7;5;2;0;2
 Josh Giddey;CHI;01/12/2026;New York;31;6;4;12;0;1;1
 Josh Hart;NYK;29/11/2026;Atlanta;0;0;0;0;0;0;0
 Josh Hart;NYK;27/11/2026;Miami;32;6;9;8;1;0;0
@@ -1177,7 +1177,7 @@ Jrue Holiday;POR;21/11/2026;New York;31;13;9;7;1;2;0
 Jrue Holiday;POR;19/11/2026;Milwaukee;31;22;2;7;2;4;0
 Jrue Holiday;POR;17/11/2026;Minnesota;31;23;5;6;5;2;1
 Jrue Holiday;POR;16/11/2026;Minnesota;25;10;4;3;2;0;0
-Jrue Holiday;POR;13/11/2026;Sacramento;27;6;5;5;0;1;0
+Jrue Holiday;POR;03/12/2026;Utah;27;12;5;3;2;0;0
 Jrue Holiday;POR;01/12/2026;Minnesota;30;10;3;8;1;0;0
 Julian Champagnie;SAS;30/11/2026;Milwaukee;35;27;5;4;7;0;0
 Julian Champagnie;SAS;29/11/2026;Boston;30;14;10;0;2;1;0
@@ -1208,7 +1208,7 @@ Justin Champagnie;WAS;20/11/2026;Chicago;0;0;0;0;0;0;0
 Justin Champagnie;WAS;18/11/2026;Toronto;0;0;0;0;0;0;0
 Justin Champagnie;WAS;16/11/2026;Memphis;0;0;0;0;0;0;0
 Justin Champagnie;WAS;15/11/2026;Houston;0;0;0;0;0;0;0
-Justin Champagnie;WAS;11/11/2026;Indiana;0;0;0;0;0;0;0
+Justin Champagnie;WAS;03/12/2026;Miami;0;0;0;0;0;0;0
 Karl-Anthony Towns;NYK;29/11/2026;Atlanta;33;27;11;4;2;1;1
 Karl-Anthony Towns;NYK;27/11/2026;Miami;34;19;10;4;1;0;1
 Karl-Anthony Towns;NYK;25/11/2026;Cleveland;33;12;10;7;1;1;3
@@ -1287,7 +1287,7 @@ Keyonte George;UTA;20/11/2026;Phoenix;36;14;2;6;0;1;0
 Keyonte George;UTA;18/11/2026;L.A. Lakers;39;30;1;10;5;1;0
 Keyonte George;UTA;17/11/2026;L.A. Clippers;35;30;2;11;4;0;2
 Keyonte George;UTA;15/11/2026;San Antonio;34;13;4;8;1;0;0
-Keyonte George;UTA;13/11/2026;Houston;38;27;4;7;4;1;0
+Keyonte George;UTA;03/12/2026;Portland;40;19;3;3;1;0;0
 Keyonte George;UTA;01/12/2026;Golden St.;40;18;4;5;2;4;0
 Khris Middleton;WAS;12/11/2026;Detroit;0;0;0;0;0;0;0
 Khris Middleton;WAS;30/11/2026;Charlotte;16;6;1;0;2;2;0
@@ -1298,7 +1298,7 @@ Khris Middleton;WAS;20/11/2026;Chicago;28;5;2;3;0;0;0
 Khris Middleton;WAS;18/11/2026;Toronto;20;8;4;1;1;0;0
 Khris Middleton;WAS;16/11/2026;Memphis;18;9;3;3;2;1;0
 Khris Middleton;WAS;15/11/2026;Houston;9;8;0;2;2;0;0
-Khris Middleton;WAS;11/11/2026;Indiana;0;0;0;0;0;0;0
+Khris Middleton;WAS;03/12/2026;Miami;3;0;1;1;0;0;0
 Klay Thompson;MIA;29/11/2026;Cleveland;30;17;3;1;3;0;1
 Klay Thompson;MIA;27/11/2026;New York;21;6;2;7;2;3;0
 Klay Thompson;MIA;25/11/2026;Philadelphia;31;7;0;1;1;1;1
@@ -1307,7 +1307,7 @@ Klay Thompson;MIA;18/11/2026;Milwaukee;23;13;1;1;4;0;1
 Klay Thompson;MIA;16/11/2026;Houston;22;17;0;2;5;0;1
 Klay Thompson;MIA;14/11/2026;Detroit;20;26;1;4;6;0;1
 Klay Thompson;MIA;13/11/2026;Cleveland;0;0;0;0;0;0;0
-Klay Thompson;MIA;10/11/2026;Utah;30;11;1;2;2;1;2
+Klay Thompson;MIA;03/12/2026;Washington;29;18;4;1;3;0;0
 Klay Thompson;MIA;01/12/2026;Atlanta;28;27;3;1;7;0;0
 Kyle Kuzma;MIL;30/11/2026;San Antonio;26;18;9;2;2;0;1
 Kyle Kuzma;MIL;28/11/2026;Oklahoma City;0;0;0;0;0;0;0
@@ -1338,7 +1338,7 @@ Kyshawn George;WAS;20/11/2026;Chicago;35;11;7;5;1;1;2
 Kyshawn George;WAS;18/11/2026;Toronto;40;20;2;4;4;1;1
 Kyshawn George;WAS;16/11/2026;Memphis;38;18;6;1;2;1;1
 Kyshawn George;WAS;15/11/2026;Houston;30;11;2;4;1;3;1
-Kyshawn George;WAS;11/11/2026;Indiana;39;25;9;3;5;0;0
+Kyshawn George;WAS;03/12/2026;Miami;30;28;6;7;5;0;0
 LaMelo Ball;MIN;29/11/2026;Sacramento;0;0;0;0;0;0;0
 LaMelo Ball;MIN;27/11/2026;Memphis;0;0;0;0;0;0;0
 LaMelo Ball;MIN;25/11/2026;Oklahoma City;29;19;7;8;5;1;0
@@ -1357,7 +1357,7 @@ Lauri Markkanen;UTA;20/11/2026;Phoenix;0;0;0;0;0;0;0
 Lauri Markkanen;UTA;18/11/2026;L.A. Lakers;0;0;0;0;0;0;0
 Lauri Markkanen;UTA;17/11/2026;L.A. Clippers;0;0;0;0;0;0;0
 Lauri Markkanen;UTA;15/11/2026;San Antonio;0;0;0;0;0;0;0
-Lauri Markkanen;UTA;13/11/2026;Houston;0;0;0;0;0;0;0
+Lauri Markkanen;UTA;03/12/2026;Portland;0;0;0;0;0;0;0
 Lauri Markkanen;UTA;01/12/2026;Golden St.;0;0;0;0;0;0;0
 LeBron James;PHI;28/11/2026;Houston;0;0;0;0;0;0;0
 LeBron James;PHI;27/11/2026;Indiana;27;21;7;6;3;0;1
@@ -1407,7 +1407,7 @@ Matas Buzelis;CHI;20/11/2026;Washington;25;9;5;1;1;1;0
 Matas Buzelis;CHI;18/11/2026;Brooklyn;30;25;5;4;5;2;1
 Matas Buzelis;CHI;16/11/2026;Cleveland;31;23;3;0;3;1;1
 Matas Buzelis;CHI;14/11/2026;Minnesota;30;18;9;2;2;0;0
-Matas Buzelis;CHI;13/11/2026;Atlanta;29;11;6;2;3;1;3
+Matas Buzelis;CHI;03/12/2026;Cleveland;30;16;4;3;1;0;2
 Matas Buzelis;CHI;01/12/2026;New York;32;26;5;3;3;0;2
 Meleek Thomas;CLE;29/11/2026;Miami;24;18;1;2;3;1;0
 Meleek Thomas;CLE;25/11/2026;New York;16;8;3;1;2;0;0
@@ -1417,7 +1417,7 @@ Meleek Thomas;CLE;18/11/2026;Memphis;22;14;2;2;4;1;0
 Meleek Thomas;CLE;16/11/2026;Chicago;30;10;6;3;1;2;0
 Meleek Thomas;CLE;14/11/2026;Dallas;34;20;4;2;3;0;0
 Meleek Thomas;CLE;13/11/2026;Miami;18;12;0;3;2;1;0
-Meleek Thomas;CLE;11/11/2026;New York;22;14;4;1;2;2;0
+Meleek Thomas;CLE;03/12/2026;Chicago;16;5;2;0;1;1;1
 Meleek Thomas;CLE;01/12/2026;Indiana;26;11;2;4;3;2;0
 Michael Porter Jr.;BRK;30/11/2026;Oklahoma City;38;24;8;5;6;1;0
 Michael Porter Jr.;BRK;28/11/2026;Charlotte;37;23;7;3;4;0;0
@@ -1509,15 +1509,15 @@ Naji Marshall;DAL;18/11/2026;Golden St.;27;12;5;2;2;2;0
 Naji Marshall;DAL;15/11/2026;Boston;23;13;2;2;3;1;0
 Naji Marshall;DAL;14/11/2026;Cleveland;30;12;3;5;0;1;0
 Naji Marshall;DAL;02/12/2026;Orlando;19;4;5;2;0;2;0
-Naz Reid;CHO;12/11/2026;Phoenix;34;16;8;3;1;2;1
+Naz Reid;CHO;12/11/2026;Phoenix;0;0;0;0;0;0;0
 Naz Reid;CHO;30/11/2026;Washington;29;16;10;4;2;1;0
 Naz Reid;CHO;28/11/2026;Brooklyn;38;27;4;2;1;1;0
 Naz Reid;CHO;25/11/2026;Chicago;35;18;8;2;2;0;2
 Naz Reid;CHO;23/11/2026;Memphis;38;24;6;3;3;2;0
 Naz Reid;CHO;20/11/2026;Atlanta;39;12;10;3;2;0;0
-Naz Reid;CHO;17/11/2026;L.A. Lakers;42;23;11;4;4;2;2
-Naz Reid;CHO;15/11/2026;L.A. Clippers;27;17;4;3;3;1;0
-Naz Reid;CHO;09/11/2026;Cleveland;32;25;13;4;4;2;0
+Naz Reid;CHO;17/11/2026;L.A. Lakers;0;0;0;0;0;0;0
+Naz Reid;CHO;15/11/2026;L.A. Clippers;0;0;0;0;0;0;0
+Naz Reid;CHO;09/11/2026;Cleveland;0;0;0;0;0;0;0
 Naz Reid;CHO;02/12/2026;Boston;32;9;3;1;1;1;1
 Nickeil Alexander-Walker;ATL;29/11/2026;New York;27;19;2;2;3;0;0
 Nickeil Alexander-Walker;ATL;27/11/2026;Boston;32;20;4;3;2;2;0
@@ -1567,7 +1567,7 @@ Norman Powell;CHI;20/11/2026;Washington;33;16;3;2;1;1;0
 Norman Powell;CHI;18/11/2026;Brooklyn;26;17;2;5;5;1;0
 Norman Powell;CHI;16/11/2026;Cleveland;33;27;2;6;0;1;0
 Norman Powell;CHI;14/11/2026;Minnesota;30;24;5;3;3;1;2
-Norman Powell;CHI;13/11/2026;Atlanta;31;33;5;2;4;1;0
+Norman Powell;CHI;03/12/2026;Cleveland;0;0;0;0;0;0;0
 Norman Powell;CHI;01/12/2026;New York;0;0;0;0;0;0;0
 Obi Toppin;IND;28/11/2026;Chicago;22;15;2;0;3;0;0
 Obi Toppin;IND;27/11/2026;Philadelphia;15;2;3;1;0;0;0
@@ -1657,7 +1657,7 @@ Pelle Larsson;MIA;18/11/2026;Milwaukee;15;4;2;2;1;1;0
 Pelle Larsson;MIA;16/11/2026;Houston;0;0;0;0;0;0;0
 Pelle Larsson;MIA;14/11/2026;Detroit;0;0;0;0;0;0;0
 Pelle Larsson;MIA;13/11/2026;Cleveland;0;0;0;0;0;0;0
-Pelle Larsson;MIA;10/11/2026;Utah;31;14;7;2;2;1;0
+Pelle Larsson;MIA;03/12/2026;Washington;17;0;1;2;0;1;0
 Pelle Larsson;MIA;01/12/2026;Atlanta;29;13;1;3;1;0;0
 Peyton Watson;CLE;29/11/2026;Miami;27;11;2;1;2;0;1
 Peyton Watson;CLE;25/11/2026;New York;27;8;5;2;2;2;2
@@ -1667,7 +1667,7 @@ Peyton Watson;CLE;18/11/2026;Memphis;0;0;0;0;0;0;0
 Peyton Watson;CLE;16/11/2026;Chicago;22;14;4;0;2;0;1
 Peyton Watson;CLE;14/11/2026;Dallas;0;0;0;0;0;0;0
 Peyton Watson;CLE;13/11/2026;Miami;30;4;4;2;0;0;0
-Peyton Watson;CLE;11/11/2026;New York;30;7;5;4;2;0;4
+Peyton Watson;CLE;03/12/2026;Chicago;28;18;4;2;1;1;2
 Peyton Watson;CLE;01/12/2026;Indiana;28;17;2;3;1;0;0
 PJ Washington;DAL;12/11/2026;Minnesota;16;10;3;0;1;0;0
 PJ Washington;DAL;30/11/2026;Boston;21;11;7;2;1;0;0
@@ -1787,7 +1787,7 @@ Scoot Henderson;POR;21/11/2026;New York;23;3;1;1;0;1;0
 Scoot Henderson;POR;19/11/2026;Milwaukee;35;27;7;3;5;1;1
 Scoot Henderson;POR;17/11/2026;Minnesota;21;9;1;1;0;1;1
 Scoot Henderson;POR;16/11/2026;Minnesota;23;10;1;0;0;0;0
-Scoot Henderson;POR;13/11/2026;Sacramento;23;11;0;1;2;0;0
+Scoot Henderson;POR;03/12/2026;Utah;33;26;3;2;4;1;0
 Scoot Henderson;POR;01/12/2026;Minnesota;28;11;3;2;0;2;2
 Scottie Barnes;TOR;12/11/2026;Philadelphia;0;0;0;0;0;0;0
 Scottie Barnes;TOR;29/11/2026;Denver;38;41;10;4;2;0;1
@@ -1807,7 +1807,7 @@ Shaedon Sharpe;POR;21/11/2026;New York;0;0;0;0;0;0;0
 Shaedon Sharpe;POR;19/11/2026;Milwaukee;0;0;0;0;0;0;0
 Shaedon Sharpe;POR;17/11/2026;Minnesota;0;0;0;0;0;0;0
 Shaedon Sharpe;POR;16/11/2026;Minnesota;0;0;0;0;0;0;0
-Shaedon Sharpe;POR;13/11/2026;Sacramento;0;0;0;0;0;0;0
+Shaedon Sharpe;POR;03/12/2026;Utah;0;0;0;0;0;0;0
 Shaedon Sharpe;POR;01/12/2026;Minnesota;0;0;0;0;0;0;0
 Shai Gilgeous-Alexander;OKC;30/11/2026;Brooklyn;36;31;6;6;2;1;0
 Shai Gilgeous-Alexander;OKC;28/11/2026;Milwaukee;35;31;0;8;4;0;0
@@ -1877,7 +1877,7 @@ Toumani Camara;POR;21/11/2026;New York;34;6;5;0;1;0;1
 Toumani Camara;POR;19/11/2026;Milwaukee;37;18;6;4;4;2;3
 Toumani Camara;POR;17/11/2026;Minnesota;33;10;8;1;2;1;0
 Toumani Camara;POR;16/11/2026;Minnesota;25;3;0;0;0;1;1
-Toumani Camara;POR;13/11/2026;Sacramento;36;14;2;1;2;2;1
+Toumani Camara;POR;03/12/2026;Utah;34;18;8;1;4;4;1
 Toumani Camara;POR;01/12/2026;Minnesota;38;26;4;0;6;1;0
 Trae Young;WAS;12/11/2026;Detroit;45;37;2;14;4;0;0
 Trae Young;WAS;30/11/2026;Charlotte;31;26;2;7;5;3;0
@@ -1888,7 +1888,7 @@ Trae Young;WAS;20/11/2026;Chicago;35;16;2;5;4;3;0
 Trae Young;WAS;18/11/2026;Toronto;32;11;1;8;1;1;0
 Trae Young;WAS;16/11/2026;Memphis;33;13;2;12;2;2;0
 Trae Young;WAS;15/11/2026;Houston;26;0;1;8;0;2;0
-Trae Young;WAS;11/11/2026;Indiana;34;15;3;4;3;1;0
+Trae Young;WAS;03/12/2026;Miami;30;12;2;10;3;0;0
 Tre Jones;CHI;28/11/2026;Indiana;36;19;2;8;0;1;1
 Tre Jones;CHI;25/11/2026;Charlotte;20;10;4;8;0;1;0
 Tre Jones;CHI;23/11/2026;Cleveland;27;16;4;9;1;2;0
@@ -1897,7 +1897,7 @@ Tre Jones;CHI;20/11/2026;Washington;25;12;1;7;0;1;0
 Tre Jones;CHI;18/11/2026;Brooklyn;16;10;2;6;0;0;0
 Tre Jones;CHI;16/11/2026;Cleveland;23;16;2;6;0;4;0
 Tre Jones;CHI;14/11/2026;Minnesota;24;16;0;4;1;0;2
-Tre Jones;CHI;13/11/2026;Atlanta;15;4;1;3;0;1;1
+Tre Jones;CHI;03/12/2026;Cleveland;19;13;4;1;0;1;0
 Tre Jones;CHI;01/12/2026;New York;20;16;3;7;0;0;0
 Trey Murphy III;NOP;30/11/2026;Sacramento;0;0;0;0;0;0;0
 Trey Murphy III;NOP;29/11/2026;Portland;35;30;5;3;4;1;0
