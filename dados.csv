@@ -26,7 +26,7 @@ Aaron Wiggins;ATL;20/11/2026;Charlotte;34;19;2;3;4;1;0
 Aaron Wiggins;ATL;18/11/2026;Oklahoma City;26;14;3;1;4;1;0
 Aaron Wiggins;ATL;15/11/2026;Milwaukee;24;7;3;3;1;1;0
 Aaron Wiggins;ATL;13/11/2026;Chicago;25;9;4;3;1;0;0
-Aaron Wiggins;ATL;09/11/2026;L.A. Lakers;23;15;3;3;4;0;0
+Aaron Wiggins;ATL;04/12/2026;Philadelphia;31;18;7;3;2;1;1
 Aaron Wiggins;ATL;02/12/2026;Indiana;26;16;4;1;3;0;0
 Aaron Wiggins;ATL;01/12/2026;Miami;21;11;3;1;2;0;0
 Ace Bailey;UTA;29/11/2026;Phoenix;34;18;6;3;4;0;0
@@ -136,7 +136,7 @@ Anfernee Simons;PHI;23/11/2026;Portland;18;3;0;0;0;0;0
 Anfernee Simons;PHI;21/11/2026;Milwaukee;26;18;0;1;4;0;0
 Anfernee Simons;PHI;18/11/2026;Orlando;38;18;2;2;3;0;0
 Anfernee Simons;PHI;16/11/2026;Brooklyn;26;9;1;2;1;1;0
-Anfernee Simons;PHI;15/11/2026;Indiana;15;12;0;0;1;0;0
+Anfernee Simons;PHI;04/12/2026;Atlanta;20;0;0;2;0;1;0
 Anfernee Simons;PHI;02/12/2026;Denver;23;13;0;1;3;1;0
 Anfernee Simons;PHI;01/12/2026;Memphis;20;0;1;1;0;0;0
 Anthony Black;ORL;29/11/2026;Detroit;19;7;2;5;0;0;0
@@ -376,7 +376,7 @@ CJ McCollum;ATL;20/11/2026;Charlotte;0;0;0;0;0;0;0
 CJ McCollum;ATL;18/11/2026;Oklahoma City;0;0;0;0;0;0;0
 CJ McCollum;ATL;15/11/2026;Milwaukee;30;20;4;2;1;4;0
 CJ McCollum;ATL;13/11/2026;Chicago;32;20;5;5;2;0;1
-CJ McCollum;ATL;09/11/2026;L.A. Lakers;24;21;0;4;3;0;1
+CJ McCollum;ATL;04/12/2026;Philadelphia;0;0;0;0;0;0;0
 CJ McCollum;ATL;02/12/2026;Indiana;0;0;0;0;0;0;0
 CJ McCollum;ATL;01/12/2026;Miami;0;0;0;0;0;0;0
 Coby White;CHO;12/11/2026;Phoenix;20;21;3;3;2;0;0
@@ -419,7 +419,6 @@ Collin Sexton;LAL;17/11/2026;Charlotte;25;10;4;3;1;0;0
 Collin Sexton;LAL;15/11/2026;Phoenix;24;16;0;3;2;0;0
 Collin Sexton;LAL;11/11/2026;Milwaukee;13;10;1;3;0;1;0
 Collin Sexton;LAL;02/12/2026;New Orleans;12;9;3;2;0;1;0
-Cooper Flagg;DAL;12/11/2026;Minnesota;27;12;7;3;1;2;0
 Cooper Flagg;DAL;30/11/2026;Boston;31;17;7;5;2;4;2
 Cooper Flagg;DAL;27/11/2026;Phoenix;42;34;7;8;1;5;4
 Cooper Flagg;DAL;24/11/2026;Denver;31;24;6;12;1;0;0
@@ -428,6 +427,7 @@ Cooper Flagg;DAL;21/11/2026;L.A. Clippers;36;22;6;8;3;0;1
 Cooper Flagg;DAL;18/11/2026;Golden St.;34;33;5;9;3;4;0
 Cooper Flagg;DAL;15/11/2026;Boston;27;17;3;4;2;1;1
 Cooper Flagg;DAL;14/11/2026;Cleveland;38;18;8;5;0;0;1
+Cooper Flagg;DAL;04/12/2026;San Antonio;41;38;7;8;2;0;1
 Cooper Flagg;DAL;02/12/2026;Orlando;40;28;8;10;1;5;2
 Damian Lillard;POR;29/11/2026;New Orleans;0;0;0;0;0;0;0
 Damian Lillard;POR;27/11/2026;Golden St.;0;0;0;0;0;0;0
@@ -517,7 +517,7 @@ De'Aaron Fox;SAS;23/11/2026;Sacramento;0;0;0;0;0;0;0
 De'Aaron Fox;SAS;21/11/2026;New Orleans;26;5;2;10;0;0;0
 De'Aaron Fox;SAS;19/11/2026;L.A. Clippers;32;10;2;5;0;1;0
 De'Aaron Fox;SAS;17/11/2026;Detroit;34;6;2;2;0;2;0
-De'Aaron Fox;SAS;15/11/2026;Utah;0;0;0;0;0;0;0
+De'Aaron Fox;SAS;04/12/2026;Dallas;34;19;10;13;1;0;0
 De'Aaron Fox;SAS;02/12/2026;Toronto;33;19;3;5;2;0;2
 De'Andre Hunter;SAC;30/11/2026;New Orleans;36;7;1;3;0;3;0
 De'Andre Hunter;SAC;29/11/2026;Minnesota;30;4;3;1;0;0;0
@@ -627,7 +627,7 @@ Devin Vassell;SAS;23/11/2026;Sacramento;34;16;6;2;4;1;0
 Devin Vassell;SAS;21/11/2026;New Orleans;26;10;4;2;2;0;2
 Devin Vassell;SAS;19/11/2026;L.A. Clippers;32;15;4;4;1;3;1
 Devin Vassell;SAS;17/11/2026;Detroit;36;12;5;4;2;1;0
-Devin Vassell;SAS;15/11/2026;Utah;32;6;6;1;0;3;0
+Devin Vassell;SAS;04/12/2026;Dallas;32;7;2;2;1;1;0
 Devin Vassell;SAS;02/12/2026;Toronto;32;17;3;3;2;1;1
 Dillon Brooks;PHO;29/11/2026;Utah;28;13;2;1;2;1;0
 Dillon Brooks;PHO;27/11/2026;Dallas;28;12;3;3;0;0;0
@@ -676,7 +676,7 @@ Dorian Finney-Smith;ATL;20/11/2026;Charlotte;3;0;0;1;0;0;0
 Dorian Finney-Smith;ATL;18/11/2026;Oklahoma City;5;0;2;0;0;1;0
 Dorian Finney-Smith;ATL;15/11/2026;Milwaukee;0;0;0;0;0;0;0
 Dorian Finney-Smith;ATL;13/11/2026;Chicago;0;0;0;0;0;0;0
-Dorian Finney-Smith;ATL;09/11/2026;L.A. Lakers;0;0;0;0;0;0;0
+Dorian Finney-Smith;ATL;04/12/2026;Philadelphia;0;0;0;0;0;0;0
 Dorian Finney-Smith;ATL;02/12/2026;Indiana;0;0;0;0;0;0;0
 Dorian Finney-Smith;ATL;01/12/2026;Miami;0;0;0;0;0;0;0
 Draymond Green;GSW;29/11/2026;L.A. Clippers;26;6;5;2;2;0;0
@@ -707,7 +707,7 @@ Dylan Harper;SAS;23/11/2026;Sacramento;0;0;0;0;0;0;0
 Dylan Harper;SAS;21/11/2026;New Orleans;0;0;0;0;0;0;0
 Dylan Harper;SAS;19/11/2026;L.A. Clippers;0;0;0;0;0;0;0
 Dylan Harper;SAS;17/11/2026;Detroit;35;20;4;2;0;0;0
-Dylan Harper;SAS;15/11/2026;Utah;34;31;9;4;2;1;0
+Dylan Harper;SAS;04/12/2026;Dallas;36;31;3;4;2;0;0
 Dylan Harper;SAS;02/12/2026;Toronto;30;31;4;4;0;0;0
 Dyson Daniels;ATL;29/11/2026;New York;29;17;9;6;4;2;1
 Dyson Daniels;ATL;27/11/2026;Boston;37;5;6;5;1;4;0
@@ -716,7 +716,7 @@ Dyson Daniels;ATL;20/11/2026;Charlotte;35;11;8;10;1;4;0
 Dyson Daniels;ATL;18/11/2026;Oklahoma City;37;10;10;4;0;2;0
 Dyson Daniels;ATL;15/11/2026;Milwaukee;27;9;10;5;0;2;0
 Dyson Daniels;ATL;13/11/2026;Chicago;36;6;9;4;0;2;0
-Dyson Daniels;ATL;09/11/2026;L.A. Lakers;31;10;6;8;1;4;0
+Dyson Daniels;ATL;04/12/2026;Philadelphia;38;17;10;3;1;0;0
 Dyson Daniels;ATL;02/12/2026;Indiana;36;16;7;6;0;3;0
 Dyson Daniels;ATL;01/12/2026;Miami;35;0;10;5;0;2;1
 Egor Demin;BRK;30/11/2026;Oklahoma City;20;9;2;3;1;2;0
@@ -936,7 +936,7 @@ Jalen Johnson;ATL;20/11/2026;Charlotte;36;26;6;6;3;4;1
 Jalen Johnson;ATL;18/11/2026;Oklahoma City;34;16;12;11;1;0;1
 Jalen Johnson;ATL;15/11/2026;Milwaukee;35;14;11;5;0;0;0
 Jalen Johnson;ATL;13/11/2026;Chicago;40;27;11;10;0;1;0
-Jalen Johnson;ATL;09/11/2026;L.A. Lakers;38;15;7;4;0;2;0
+Jalen Johnson;ATL;04/12/2026;Philadelphia;34;23;9;6;0;0;0
 Jalen Johnson;ATL;02/12/2026;Indiana;34;26;8;4;1;0;0
 Jalen Johnson;ATL;01/12/2026;Miami;37;29;9;7;2;0;0
 Jalen Smith;CHI;28/11/2026;Indiana;30;9;12;3;2;0;1
@@ -1046,7 +1046,7 @@ Jaylen Brown;PHI;23/11/2026;Portland;29;20;2;4;1;2;0
 Jaylen Brown;PHI;21/11/2026;Milwaukee;0;0;0;0;0;0;0
 Jaylen Brown;PHI;18/11/2026;Orlando;0;0;0;0;0;0;0
 Jaylen Brown;PHI;16/11/2026;Brooklyn;33;31;13;4;3;1;1
-Jaylen Brown;PHI;15/11/2026;Indiana;32;31;2;2;3;1;0
+Jaylen Brown;PHI;04/12/2026;Atlanta;0;0;0;0;0;0;0
 Jaylen Brown;PHI;02/12/2026;Denver;0;0;0;0;0;0;0
 Jaylen Brown;PHI;01/12/2026;Memphis;0;0;0;0;0;0;0
 Jaylen Wells;MEM;29/11/2026;L.A. Lakers;27;13;4;1;3;2;1
@@ -1106,7 +1106,7 @@ Joel Embiid;PHI;23/11/2026;Portland;0;0;0;0;0;0;0
 Joel Embiid;PHI;21/11/2026;Milwaukee;34;26;17;9;0;0;1
 Joel Embiid;PHI;18/11/2026;Orlando;36;26;6;7;0;2;3
 Joel Embiid;PHI;16/11/2026;Brooklyn;32;37;5;1;2;1;2
-Joel Embiid;PHI;15/11/2026;Indiana;0;0;0;0;0;0;0
+Joel Embiid;PHI;04/12/2026;Atlanta;35;24;7;9;2;3;2
 Joel Embiid;PHI;02/12/2026;Denver;0;0;0;0;0;0;0
 Joel Embiid;PHI;01/12/2026;Memphis;35;14;11;9;0;0;3
 John Collins;DET;30/11/2026;Denver;30;33;4;1;6;0;0
@@ -1187,7 +1187,7 @@ Julian Champagnie;SAS;23/11/2026;Sacramento;30;22;7;3;6;0;1
 Julian Champagnie;SAS;21/11/2026;New Orleans;25;9;3;3;3;0;1
 Julian Champagnie;SAS;19/11/2026;L.A. Clippers;29;20;4;1;4;0;0
 Julian Champagnie;SAS;17/11/2026;Detroit;30;14;6;0;4;0;1
-Julian Champagnie;SAS;15/11/2026;Utah;24;4;5;1;1;0;0
+Julian Champagnie;SAS;04/12/2026;Dallas;21;6;2;2;2;3;3
 Julian Champagnie;SAS;02/12/2026;Toronto;28;0;5;2;0;1;1
 Julius Randle;BRK;30/11/2026;Oklahoma City;35;20;5;4;4;2;0
 Julius Randle;BRK;28/11/2026;Charlotte;35;28;6;3;3;1;0
@@ -1319,7 +1319,6 @@ Kyle Kuzma;MIL;19/11/2026;Portland;0;0;0;0;0;0;0
 Kyle Kuzma;MIL;18/11/2026;Miami;30;26;5;1;2;2;1
 Kyle Kuzma;MIL;15/11/2026;Atlanta;22;14;6;2;3;0;0
 Kyle Kuzma;MIL;02/12/2026;New York;30;23;8;4;3;0;2
-Kyrie Irving;DAL;12/11/2026;Minnesota;27;10;3;4;2;0;1
 Kyrie Irving;DAL;30/11/2026;Boston;29;15;2;4;1;0;1
 Kyrie Irving;DAL;27/11/2026;Phoenix;0;0;0;0;0;0;0
 Kyrie Irving;DAL;24/11/2026;Denver;34;11;5;6;1;1;1
@@ -1328,6 +1327,7 @@ Kyrie Irving;DAL;21/11/2026;L.A. Clippers;35;25;6;4;3;0;0
 Kyrie Irving;DAL;18/11/2026;Golden St.;29;17;6;5;1;2;0
 Kyrie Irving;DAL;15/11/2026;Boston;0;0;0;0;0;0;0
 Kyrie Irving;DAL;14/11/2026;Cleveland;37;34;6;5;7;3;1
+Kyrie Irving;DAL;04/12/2026;San Antonio;30;16;4;8;2;0;0
 Kyrie Irving;DAL;02/12/2026;Orlando;37;15;5;6;0;2;1
 Kyshawn George;WAS;12/11/2026;Detroit;26;14;1;5;3;0;1
 Kyshawn George;WAS;30/11/2026;Charlotte;33;13;4;5;1;2;0
@@ -1366,7 +1366,7 @@ LeBron James;PHI;23/11/2026;Portland;30;23;6;3;4;0;0
 LeBron James;PHI;21/11/2026;Milwaukee;35;21;6;6;0;3;1
 LeBron James;PHI;18/11/2026;Orlando;31;22;3;6;1;0;0
 LeBron James;PHI;16/11/2026;Brooklyn;0;0;0;0;0;0;0
-LeBron James;PHI;15/11/2026;Indiana;33;15;7;11;0;0;1
+LeBron James;PHI;04/12/2026;Atlanta;36;28;4;4;5;1;0
 LeBron James;PHI;02/12/2026;Denver;0;0;0;0;0;0;0
 LeBron James;PHI;01/12/2026;Memphis;38;20;7;7;2;1;0
 Lu Dort;ATL;29/11/2026;New York;28;16;6;1;3;1;0
@@ -1376,7 +1376,7 @@ Lu Dort;ATL;20/11/2026;Charlotte;23;2;1;0;0;0;1
 Lu Dort;ATL;18/11/2026;Oklahoma City;31;16;3;0;3;2;0
 Lu Dort;ATL;15/11/2026;Milwaukee;18;3;4;0;0;0;0
 Lu Dort;ATL;13/11/2026;Chicago;20;10;1;2;1;4;0
-Lu Dort;ATL;09/11/2026;L.A. Lakers;18;4;3;2;1;1;1
+Lu Dort;ATL;04/12/2026;Philadelphia;4;3;0;0;1;0;0
 Lu Dort;ATL;02/12/2026;Indiana;24;7;0;1;1;2;0
 Lu Dort;ATL;01/12/2026;Miami;32;17;4;1;2;3;0
 Luka Doncic;LAL;30/11/2026;Houston;37;26;1;9;2;1;0
@@ -1499,7 +1499,6 @@ Myles Turner;MIL;19/11/2026;Portland;0;0;0;0;0;0;0
 Myles Turner;MIL;18/11/2026;Miami;21;4;5;4;0;0;3
 Myles Turner;MIL;15/11/2026;Atlanta;23;8;7;1;1;0;1
 Myles Turner;MIL;02/12/2026;New York;0;0;0;0;0;0;0
-Naji Marshall;DAL;12/11/2026;Minnesota;23;13;1;4;1;2;0
 Naji Marshall;DAL;30/11/2026;Boston;20;9;1;0;0;3;0
 Naji Marshall;DAL;27/11/2026;Phoenix;31;14;2;5;2;2;0
 Naji Marshall;DAL;24/11/2026;Denver;22;14;1;2;1;1;0
@@ -1508,16 +1507,17 @@ Naji Marshall;DAL;21/11/2026;L.A. Clippers;14;4;3;1;0;1;0
 Naji Marshall;DAL;18/11/2026;Golden St.;27;12;5;2;2;2;0
 Naji Marshall;DAL;15/11/2026;Boston;23;13;2;2;3;1;0
 Naji Marshall;DAL;14/11/2026;Cleveland;30;12;3;5;0;1;0
+Naji Marshall;DAL;04/12/2026;San Antonio;5;0;1;0;0;0;0
 Naji Marshall;DAL;02/12/2026;Orlando;19;4;5;2;0;2;0
-Naz Reid;CHO;12/11/2026;Phoenix;0;0;0;0;0;0;0
+Naz Reid;CHO;12/11/2026;Phoenix;34;16;8;3;1;2;1
 Naz Reid;CHO;30/11/2026;Washington;29;16;10;4;2;1;0
 Naz Reid;CHO;28/11/2026;Brooklyn;38;27;4;2;1;1;0
 Naz Reid;CHO;25/11/2026;Chicago;35;18;8;2;2;0;2
 Naz Reid;CHO;23/11/2026;Memphis;38;24;6;3;3;2;0
 Naz Reid;CHO;20/11/2026;Atlanta;39;12;10;3;2;0;0
-Naz Reid;CHO;17/11/2026;L.A. Lakers;0;0;0;0;0;0;0
-Naz Reid;CHO;15/11/2026;L.A. Clippers;0;0;0;0;0;0;0
-Naz Reid;CHO;09/11/2026;Cleveland;0;0;0;0;0;0;0
+Naz Reid;CHO;17/11/2026;L.A. Lakers;42;23;11;4;4;2;2
+Naz Reid;CHO;15/11/2026;L.A. Clippers;27;17;4;3;3;1;0
+Naz Reid;CHO;09/11/2026;Cleveland;32;25;13;4;4;2;0
 Naz Reid;CHO;02/12/2026;Boston;32;9;3;1;1;1;1
 Nickeil Alexander-Walker;ATL;29/11/2026;New York;27;19;2;2;3;0;0
 Nickeil Alexander-Walker;ATL;27/11/2026;Boston;32;20;4;3;2;2;0
@@ -1526,7 +1526,7 @@ Nickeil Alexander-Walker;ATL;20/11/2026;Charlotte;32;17;4;3;2;0;0
 Nickeil Alexander-Walker;ATL;18/11/2026;Oklahoma City;32;19;4;7;3;1;0
 Nickeil Alexander-Walker;ATL;15/11/2026;Milwaukee;32;20;5;4;2;1;1
 Nickeil Alexander-Walker;ATL;13/11/2026;Chicago;41;16;6;3;1;3;1
-Nickeil Alexander-Walker;ATL;09/11/2026;L.A. Lakers;34;20;4;4;4;2;2
+Nickeil Alexander-Walker;ATL;04/12/2026;Philadelphia;31;21;3;2;3;0;1
 Nickeil Alexander-Walker;ATL;02/12/2026;Indiana;32;9;2;3;0;1;1
 Nickeil Alexander-Walker;ATL;01/12/2026;Miami;31;17;2;3;2;0;0
 Nikola Jokic;DEN;30/11/2026;Detroit;36;28;18;5;2;2;0
@@ -1596,7 +1596,7 @@ Onyeka Okongwu;ATL;20/11/2026;Charlotte;34;16;7;1;2;1;0
 Onyeka Okongwu;ATL;18/11/2026;Oklahoma City;36;28;9;2;5;0;1
 Onyeka Okongwu;ATL;15/11/2026;Milwaukee;36;16;11;0;3;2;1
 Onyeka Okongwu;ATL;13/11/2026;Chicago;35;17;6;1;2;2;2
-Onyeka Okongwu;ATL;09/11/2026;L.A. Lakers;30;16;9;3;2;1;0
+Onyeka Okongwu;ATL;04/12/2026;Philadelphia;28;10;4;2;0;0;2
 Onyeka Okongwu;ATL;02/12/2026;Indiana;31;11;3;1;1;1;1
 Onyeka Okongwu;ATL;01/12/2026;Miami;34;15;10;2;1;2;2
 Paolo Banchero;ORL;29/11/2026;Detroit;0;0;0;0;0;0;0
@@ -1669,7 +1669,6 @@ Peyton Watson;CLE;14/11/2026;Dallas;0;0;0;0;0;0;0
 Peyton Watson;CLE;13/11/2026;Miami;30;4;4;2;0;0;0
 Peyton Watson;CLE;03/12/2026;Chicago;28;18;4;2;1;1;2
 Peyton Watson;CLE;01/12/2026;Indiana;28;17;2;3;1;0;0
-PJ Washington;DAL;12/11/2026;Minnesota;16;10;3;0;1;0;0
 PJ Washington;DAL;30/11/2026;Boston;21;11;7;2;1;0;0
 PJ Washington;DAL;27/11/2026;Phoenix;25;7;6;1;1;0;0
 PJ Washington;DAL;24/11/2026;Denver;25;14;6;0;1;2;1
@@ -1678,6 +1677,7 @@ PJ Washington;DAL;21/11/2026;L.A. Clippers;0;0;0;0;0;0;0
 PJ Washington;DAL;18/11/2026;Golden St.;25;21;5;2;5;1;3
 PJ Washington;DAL;15/11/2026;Boston;24;8;5;4;0;0;1
 PJ Washington;DAL;14/11/2026;Cleveland;26;10;3;1;2;0;1
+PJ Washington;DAL;04/12/2026;San Antonio;39;18;8;2;4;0;0
 PJ Washington;DAL;02/12/2026;Orlando;44;19;8;0;4;3;0
 Precious Achiuwa;SAC;30/11/2026;New Orleans;35;14;8;4;0;1;0
 Precious Achiuwa;SAC;29/11/2026;Minnesota;20;18;4;1;1;2;0
@@ -1769,7 +1769,6 @@ Sandro Mamukelashvili;LAL;17/11/2026;Charlotte;23;3;3;2;0;1;0
 Sandro Mamukelashvili;LAL;15/11/2026;Phoenix;21;4;2;3;0;1;0
 Sandro Mamukelashvili;LAL;11/11/2026;Milwaukee;26;23;3;2;5;1;0
 Sandro Mamukelashvili;LAL;02/12/2026;New Orleans;17;7;2;1;1;1;2
-Santi Aldama;DAL;12/11/2026;Minnesota;10;3;1;1;1;1;1
 Santi Aldama;DAL;30/11/2026;Boston;22;17;4;0;1;2;0
 Santi Aldama;DAL;27/11/2026;Phoenix;12;6;3;2;0;0;0
 Santi Aldama;DAL;24/11/2026;Denver;10;3;1;0;1;0;0
@@ -1778,6 +1777,7 @@ Santi Aldama;DAL;21/11/2026;L.A. Clippers;9;0;1;0;0;0;0
 Santi Aldama;DAL;18/11/2026;Golden St.;6;0;0;0;0;0;0
 Santi Aldama;DAL;15/11/2026;Boston;0;0;0;0;0;0;0
 Santi Aldama;DAL;14/11/2026;Cleveland;16;7;2;1;2;1;0
+Santi Aldama;DAL;04/12/2026;San Antonio;32;5;11;3;1;0;0
 Santi Aldama;DAL;02/12/2026;Orlando;2;0;0;0;0;0;0
 Scoot Henderson;POR;29/11/2026;New Orleans;34;20;5;4;2;0;1
 Scoot Henderson;POR;27/11/2026;Golden St.;31;18;6;7;2;1;0
@@ -1837,7 +1837,7 @@ Stephon Castle;SAS;23/11/2026;Sacramento;37;28;8;11;4;0;0
 Stephon Castle;SAS;21/11/2026;New Orleans;29;19;3;6;5;0;0
 Stephon Castle;SAS;19/11/2026;L.A. Clippers;33;21;6;12;2;4;0
 Stephon Castle;SAS;17/11/2026;Detroit;31;10;2;7;2;0;0
-Stephon Castle;SAS;15/11/2026;Utah;35;20;4;9;0;4;0
+Stephon Castle;SAS;04/12/2026;Dallas;34;14;9;4;3;2;1
 Stephon Castle;SAS;02/12/2026;Toronto;0;0;0;0;0;0;0
 Steven Adams;HOU;30/11/2026;L.A. Lakers;0;0;0;0;0;0;0
 Steven Adams;HOU;28/11/2026;Philadelphia;0;0;0;0;0;0;0
@@ -1956,7 +1956,7 @@ Tyrese Maxey;PHI;23/11/2026;Portland;35;22;2;5;2;0;0
 Tyrese Maxey;PHI;21/11/2026;Milwaukee;36;17;4;4;0;0;1
 Tyrese Maxey;PHI;18/11/2026;Orlando;0;0;0;0;0;0;0
 Tyrese Maxey;PHI;16/11/2026;Brooklyn;35;24;1;9;4;1;0
-Tyrese Maxey;PHI;15/11/2026;Indiana;36;27;4;6;5;1;0
+Tyrese Maxey;PHI;04/12/2026;Atlanta;40;15;4;4;0;3;0
 Tyrese Maxey;PHI;02/12/2026;Denver;33;26;11;7;1;4;0
 Tyrese Maxey;PHI;01/12/2026;Memphis;38;29;2;4;2;2;0
 Victor Wembanyama;SAS;30/11/2026;Milwaukee;0;0;0;0;0;0;0
@@ -1967,7 +1967,7 @@ Victor Wembanyama;SAS;23/11/2026;Sacramento;0;0;0;0;0;0;0
 Victor Wembanyama;SAS;21/11/2026;New Orleans;32;50;18;1;5;4;5
 Victor Wembanyama;SAS;19/11/2026;L.A. Clippers;33;32;11;3;2;1;1
 Victor Wembanyama;SAS;17/11/2026;Detroit;34;25;18;4;1;1;1
-Victor Wembanyama;SAS;15/11/2026;Utah;35;26;10;6;4;1;5
+Victor Wembanyama;SAS;04/12/2026;Dallas;36;40;6;2;3;1;2
 Victor Wembanyama;SAS;02/12/2026;Toronto;35;34;11;5;3;2;2
 VJ Edgecombe;PHI;28/11/2026;Houston;31;14;4;7;1;0;0
 VJ Edgecombe;PHI;27/11/2026;Indiana;32;9;5;7;1;1;1
@@ -1976,7 +1976,7 @@ VJ Edgecombe;PHI;23/11/2026;Portland;35;12;7;7;1;2;0
 VJ Edgecombe;PHI;21/11/2026;Milwaukee;38;16;3;6;1;2;1
 VJ Edgecombe;PHI;18/11/2026;Orlando;43;24;8;6;4;2;0
 VJ Edgecombe;PHI;16/11/2026;Brooklyn;33;14;9;4;1;2;0
-VJ Edgecombe;PHI;15/11/2026;Indiana;31;11;4;6;0;1;0
+VJ Edgecombe;PHI;04/12/2026;Atlanta;36;15;6;6;2;1;0
 VJ Edgecombe;PHI;02/12/2026;Denver;32;26;3;4;5;2;1
 VJ Edgecombe;PHI;01/12/2026;Memphis;34;11;6;6;1;2;1
 Walker Kessler;LAL;30/11/2026;Houston;32;10;12;1;0;0;2
@@ -2019,7 +2019,6 @@ Yves Missi;NOP;18/11/2026;Detroit;17;4;5;2;0;0;0
 Yves Missi;NOP;16/11/2026;Golden St.;23;6;14;1;0;3;1
 Yves Missi;NOP;14/11/2026;Denver;22;3;8;1;0;0;4
 Yves Missi;NOP;02/12/2026;L.A. Lakers;17;2;9;1;0;0;1
-Zaccharie Risacher;DAL;12/11/2026;Minnesota;25;22;6;3;4;2;1
 Zaccharie Risacher;DAL;30/11/2026;Boston;25;3;2;1;1;2;0
 Zaccharie Risacher;DAL;27/11/2026;Phoenix;31;10;6;1;1;1;2
 Zaccharie Risacher;DAL;24/11/2026;Denver;21;12;6;1;1;1;1
@@ -2028,6 +2027,7 @@ Zaccharie Risacher;DAL;21/11/2026;L.A. Clippers;29;11;7;1;1;1;0
 Zaccharie Risacher;DAL;18/11/2026;Golden St.;18;3;3;0;1;0;2
 Zaccharie Risacher;DAL;15/11/2026;Boston;27;18;5;0;1;0;0
 Zaccharie Risacher;DAL;14/11/2026;Cleveland;14;5;2;0;1;1;0
+Zaccharie Risacher;DAL;04/12/2026;San Antonio;23;6;4;2;0;1;0
 Zaccharie Risacher;DAL;02/12/2026;Orlando;22;6;2;0;0;0;1
 Zach Edey;MEM;29/11/2026;L.A. Lakers;0;0;0;0;0;0;0
 Zach Edey;MEM;27/11/2026;Minnesota;12;5;6;0;0;0;0
