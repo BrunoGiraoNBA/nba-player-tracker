@@ -30,6 +30,7 @@ const elementos = {
 
 let jogadores = [];
 let idsJogadores = {};
+let mediasTemporada = new Map(); // NBA_MEDIAS_V1
 
 
 /* ==================================================
@@ -183,6 +184,7 @@ async function carregarDados() {
         }
 
 
+        await carregarMediasTemporada();
         criarOpcoesTimes();
         preencherSeletorJogadores();
         atualizarTodaInterface();
@@ -1926,6 +1928,7 @@ function criarCardJogador(
     );
 
 
+    inserirComparacao(fragmento, jogador, medias);
     const corpo =
         fragmento.querySelector(
             ".jogos-corpo"
@@ -1961,6 +1964,85 @@ function criarCardJogador(
 /* ==================================================
    FOTO DO JOGADOR
 ================================================== */
+
+
+// NBA_MEDIAS_V1
+async function carregarMediasTemporada() {
+    mediasTemporada = new Map();
+    try {
+        const resposta = await fetch('./medias_temporada.csv', {cache:'no-store'});
+        if (!resposta.ok) throw Error('CSV nao disponivel');
+        const texto = await resposta.text();
+        const linhas = parseCSV(texto, detectarSeparador(texto));
+        const campos = linhas.shift().map(c => c.replace(/^\uFEFF/, '').trim().toLowerCase());
+        const idx = Object.fromEntries(campos.map((c,i)=>[c,i]));
+        const obrigatorios = ['nome','situacao','jogos','minutos','pts','reb','ast','tpm','stl','blk'];
+        if (obrigatorios.some(c=>idx[c]===undefined)) throw Error('Colunas ausentes');
+        const mapa = new Map();
+        for (const linha of linhas) {
+            const nome = valorCSV(linha,idx.nome);
+            if (!nome || mapa.has(nome)) throw Error('Nome duplicado ou vazio');
+            const situacao = valorCSV(linha,idx.situacao);
+            if (!['ok','indisponivel'].includes(situacao)) throw Error('Situacao invalida');
+            const item = {situacao};
+            for (const campo of obrigatorios.slice(2)) {
+                const bruto = valorCSV(linha,idx[campo]);
+                const valor = bruto === '' ? null : Number(bruto.replace(',','.'));
+                if (situacao==='ok' && (!Number.isFinite(valor) || valor<0)) throw Error('Valor invalido');
+                if (situacao==='indisponivel' && bruto!=='') throw Error('Valor inesperado');
+                item[campo]=valor;
+            }
+            mapa.set(nome,item);
+        }
+        if (mapa.size!==jogadores.length || jogadores.some(j=>!mapa.has(j.nome))) throw Error('Jogadores divergentes');
+        mediasTemporada=mapa;
+    } catch(e) {
+        console.warn('Medias de temporada indisponiveis; dados recentes preservados',e);
+    }
+}
+function inserirComparacao(fragmento, jogador, recentes) {
+    // NBA_MEDIAS_LAYOUT_COMPACTO_V1
+    const campos = [
+        ['PTS','pts'], ['REB','reb'], ['AST','ast'],
+        ['3PM','tpm'], ['STL','stl'], ['BLK','blk']
+    ];
+    const elementosMedia = campos.map(([,campo]) => fragmento.querySelector('.media-' + campo));
+    if (elementosMedia.some(el => !el)) return;
+    let recipiente = elementosMedia[0].parentElement;
+    while (recipiente && !elementosMedia.every(el => recipiente.contains(el))) {
+        recipiente = recipiente.parentElement;
+    }
+    if (!recipiente) return;
+    // Mantem os seis indicadores existentes e seus estilos originais.
+    const grupo = document.createElement('div');
+    grupo.style.cssText = 'display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end;';
+    while (recipiente.firstChild) grupo.appendChild(recipiente.firstChild);
+    recipiente.style.cssText += ';display:flex;flex-direction:column;align-items:stretch;gap:7px;';
+    const rotuloRecentes = document.createElement('div');
+    rotuloRecentes.textContent = 'ULTIMOS 10 JOGOS';
+    rotuloRecentes.style.cssText = 'font-size:10px;font-weight:800;letter-spacing:.06em;text-align:right;opacity:.7;';
+    recipiente.append(rotuloRecentes, grupo);
+
+    const temporada = mediasTemporada.get(jogador.nome);
+    const rotuloTemporada = document.createElement('div');
+    rotuloTemporada.textContent = 'TEMPORADA COMPLETA';
+    rotuloTemporada.style.cssText = rotuloRecentes.style.cssText;
+    const linhaTemporada = document.createElement('div');
+    linhaTemporada.style.cssText = grupo.style.cssText;
+    for (const [sigla, campo] of campos) {
+        const original = elementosMedia[campos.findIndex(([, c]) => c === campo)];
+        const caixaOriginal = original.parentElement;
+        const caixa = caixaOriginal.cloneNode(true);
+        const valor = caixa.querySelector('.media-' + campo);
+        const numero = temporada?.situacao === 'ok' ? temporada[campo] : null;
+        if (valor) {
+            valor.textContent = Number.isFinite(numero)
+                ? numero.toFixed(1).replace('.', ',') : 'N/D';
+        }
+        linhaTemporada.appendChild(caixa);
+    }
+    recipiente.append(rotuloTemporada, linhaTemporada);
+}
 
 function configurarFotoJogador(
     fragmento,
