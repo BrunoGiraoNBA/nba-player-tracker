@@ -636,6 +636,38 @@ def cruzar_jogador_com_schedule(nome, sigla_time, schedule, game_log):
     return linhas
 
 
+def cruzar_com_historico_de_transferencia(nome, sigla_time, schedule, game_log, dados_anteriores):
+    """Preserva jogos do time antigo e inclui apenas jogos posteriores a ultima data.
+
+    Mantem o campo time historico por jogo; nao atribui retroativamente
+    partidas do time novo ao jogador antes de sua transferencia.
+    """
+    anteriores = dados_anteriores.get(nome, [])
+    equipes = {normalizar_sigla_time(l["time"]) for l in anteriores if l.get("time")}
+    if not equipes or equipes == {sigla_time}:
+        return cruzar_jogador_com_schedule(nome, sigla_time, schedule, game_log)
+
+    por_data = {interpretar_data(l["data"]): dict(l) for l in anteriores}
+    por_data.pop(None, None)
+    ultima_data = max(por_data) if por_data else date.min
+    for jogo in schedule:
+        dia = jogo["data"]
+        if dia <= ultima_data:
+            continue
+        linha = {
+            "nome": nome, "time": sigla_time, "data": formatar_data_br(dia),
+            "adversario": jogo["adversario"], "minutos": 0,
+            "pts": 0, "reb": 0, "ast": 0, "tpm": 0, "stl": 0, "blk": 0,
+        }
+        por_data[dia] = linha
+    for dia, linha in por_data.items():
+        estatisticas = game_log.get(dia)
+        if estatisticas:
+            for campo in ("minutos", "pts", "reb", "ast", "tpm", "stl", "blk"):
+                linha[campo] = estatisticas[campo]
+    return [por_data[d] for d in sorted(por_data, reverse=True)[:QUANTIDADE_JOGOS]]
+
+
 def obter_fallback_anterior(nome, sigla_time, dados_anteriores):
     linhas = dados_anteriores.get(nome, [])
     if len(linhas) != QUANTIDADE_JOGOS:
@@ -748,19 +780,27 @@ def main():
     preparados, erros, avisos, descobertos = [], [], [], {}
 
     print("\n" + "=" * 70 + "\nETAPA 0 - IDENTIFICACAO DOS TIMES\n" + "=" * 70)
+    # TRANSFERENCIAS_AUTOMATICAS_V1
     for indice, (nome, cbs_id) in enumerate(jogadores_cbs.items(), start=1):
         print(f"\n[IDENTIFICACAO {indice}/{total}] {nome}")
-        sigla = localizar_time_do_jogador(nome, times_exatos, times_normalizados)
-        if sigla:
-            sigla = normalizar_sigla_time(sigla)
-            print(f"    Time encontrado no dados.csv: {sigla}")
-        else:
-            try:
-                sigla = descobrir_time_do_jogador_cbs(nome, cbs_id)
-                descobertos[nome] = sigla
-            except Exception as erro:
+        anterior = localizar_time_do_jogador(nome, times_exatos, times_normalizados)
+        anterior = normalizar_sigla_time(anterior) if anterior else None
+        try:
+            sigla = descobrir_time_do_jogador_cbs(nome, cbs_id)
+            descobertos[nome] = sigla
+            if anterior and anterior != sigla:
+                aviso = f"TRANSFERENCIA DETECTADA: {nome}: {anterior} -> {sigla}"
+                avisos.append(aviso)
+                print(f" {aviso}")
+        except Exception as erro:
+            if anterior in TIMES_CBS:
+                sigla = anterior
+                aviso = f"{nome}: consulta ao CBS falhou ({erro}); mantendo time anterior {anterior}."
+                avisos.append(aviso)
+                print(f" AVISO: {aviso}")
+            else:
                 mensagem = f"{nome}: nao foi possivel identificar o time: {erro}"
-                print(f"    ERRO: {mensagem}")
+                print(f" ERRO: {mensagem}")
                 erros.append(mensagem)
                 continue
         if sigla not in TIMES_CBS:
@@ -798,7 +838,9 @@ def main():
         try:
             conteudo = baixar_game_log(nome, cbs_id)
             game_log = extrair_game_log(conteudo)
-            linhas = cruzar_jogador_com_schedule(nome, sigla, schedules[sigla], game_log)
+            linhas = cruzar_com_historico_de_transferencia(
+                nome, sigla, schedules[sigla], game_log, dados_anteriores
+            )
             if len(linhas) != QUANTIDADE_JOGOS:
                 raise RuntimeError(f"Foram geradas {len(linhas)} linhas; esperado {QUANTIDADE_JOGOS}.")
             zeros_jogador = sum(1 for linha in linhas if linha["minutos"] == 0)
