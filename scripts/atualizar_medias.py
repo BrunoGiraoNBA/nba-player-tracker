@@ -33,7 +33,26 @@ SLUGS_ESPECIAIS = {
 }
 # Casos verificados manualmente nesta temporada. Reavaliar na proxima temporada.
 INDISPONIVEIS_PERMITIDOS = {
-    "Shaedon Sharpe", "Jimmy Butler", "Jaden Ivey",
+    'Bradley Beal',
+    'Dereck Lively II',
+    'Donte Divincenzo',
+    'Henri Veesaar',
+    'Izaiyah Nelson',
+    'Jaden Ivey',
+    'Jamir Watkins',
+    'Jayden Quaintance',
+    'Jimmy Butler',
+    'Jonathan Isaac',
+    'Jordan Miller',
+    'Kristaps Porzingis',
+    'Mark Williams',
+    'Moses Moody',
+    'Mouhamed Gueye',
+    'Naeqwan Tomlin',
+    'Richie Saunders',
+    'Shaedon Sharpe',
+    'Thomas Sorber',
+    'Tristan Vukcevic',
 }
 
 
@@ -140,6 +159,16 @@ def main():
             erros.append(mensagem)
             print(f"AVISO: {mensagem}", file=sys.stderr)
             if args.todos:
+                ausencia = (
+                    nome in INDISPONIVEIS_PERMITIDOS
+                    and isinstance(erro, ValueError)
+                    and (
+                        str(erro) == "valor invalido para jogos: —"
+                        or str(erro) == f"registro da temporada {ano} ausente ou ambiguo: 0"
+                    )
+                )
+                if not ausencia:
+                    raise SystemExit("Falha inesperada; CSV anterior preservado: " + mensagem)
                 resultados.append(registro_indisponivel(nome, ano))
 
     pendentes = {

@@ -29,7 +29,6 @@ jobs:
         run: python scripts/atualizar_dados.py
 
       - name: Atualizar medias da temporada
-        continue-on-error: true
         run: python scripts/atualizar_medias.py --todos
 
       - name: Verificar alteracoes
