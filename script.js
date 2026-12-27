@@ -74,7 +74,8 @@ const nomesTimes = {
 const estado = {
     timesSelecionados: new Set(),
     jogadoresSelecionados: new Set(),
-    modoExibicao: "filtrados"
+    modoExibicao: "filtrados",
+    somenteParticipantes: true
 };
 
 
@@ -87,6 +88,7 @@ document.addEventListener("DOMContentLoaded", iniciar);
 
 async function iniciar() {
     configurarEventos();
+    configurarFiltroParticipacao();
     await carregarDados();
 }
 
@@ -1416,12 +1418,54 @@ function ordenarPorTimesSelecionados(
    FILTRAGEM
 ================================================== */
 
+// FILTRO_PARTICIPACAO_10_V1
+function jogadorParticipouRecentemente(jogador) {
+    return Array.isArray(jogador.jogos) && jogador.jogos.some(jogo => Number(jogo.minutos) > 0);
+}
+function configurarFiltroParticipacao() {
+const busca = elementos.busca;
+if (!busca || !busca.parentElement) return;
+
+const rotulo = document.createElement('label');
+rotulo.id = 'filtro-participacao-10';
+rotulo.className = 'filtro-participacao-premium';
+
+const texto = document.createElement('span');
+texto.className = 'filtro-participacao-texto';
+
+const titulo = document.createElement('strong');
+titulo.textContent = 'Somente jogadores ativos';
+
+const descricao = document.createElement('small');
+descricao.textContent = 'Participaram de pelo menos 1 dos últimos 10 jogos';
+
+texto.append(titulo, descricao);
+
+const caixa = document.createElement('input');
+caixa.type = 'checkbox';
+caixa.checked = estado.somenteParticipantes;
+caixa.className = 'filtro-participacao-input';
+
+const trilho = document.createElement('span');
+trilho.className = 'filtro-participacao-trilho';
+trilho.setAttribute('aria-hidden', 'true');
+
+rotulo.append(texto, caixa, trilho);
+busca.insertAdjacentElement('afterend', rotulo);
+
+caixa.addEventListener('change', () => {
+estado.somenteParticipantes = caixa.checked;
+atualizarTodaInterface();
+});
+}
+
 function obterJogadoresExibidos() {
 
     const busca =
         normalizarTexto(
             elementos.busca.value
         );
+    const participantes = jogadores.filter(j => !estado.somenteParticipantes || jogadorParticipouRecentemente(j));
 
 
     if (
@@ -1430,7 +1474,7 @@ function obterJogadoresExibidos() {
     ) {
 
         const selecionados =
-            jogadores.filter(
+            participantes.filter(
                 jogador => {
 
                     const foiSelecionado =
@@ -1461,7 +1505,7 @@ function obterJogadoresExibidos() {
 
 
     const filtrados =
-        jogadores.filter(
+        participantes.filter(
             jogador => {
 
                 const correspondeBusca =

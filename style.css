@@ -308,3 +308,147 @@ button:disabled { cursor: not-allowed; opacity: 0.55; }
         font-size: 11px;
     }
 }
+
+
+/* FILTRO_PARTICIPACAO_PREMIUM_V1 */
+
+.filtro-participacao-premium {
+display: flex;
+align-items: center;
+justify-content: space-between;
+gap: 16px;
+margin: 12px 0;
+padding: 12px 15px;
+border: 1px solid #dbe5f2;
+border-radius: 12px;
+background: linear-gradient(135deg, #f8fbff, #eef5ff);
+cursor: pointer;
+transition: border-color .2s, box-shadow .2s;
+}
+
+.filtro-participacao-premium:hover {
+border-color: #93b4ef;
+box-shadow: 0 3px 12px rgba(37,99,235,.08);
+}
+
+.filtro-participacao-texto {
+display: flex;
+flex-direction: column;
+gap: 3px;
+min-width: 0;
+}
+
+.filtro-participacao-texto strong {
+font-size: 13px;
+font-weight: 800;
+color: #1e3a5f;
+}
+
+.filtro-participacao-texto small {
+font-size: 11px;
+color: #64748b;
+line-height: 1.4;
+}
+
+.filtro-participacao-input {
+position: absolute;
+width: 1px;
+height: 1px;
+opacity: 0;
+}
+
+.filtro-participacao-trilho {
+position: relative;
+flex-shrink: 0;
+width: 44px;
+height: 25px;
+border-radius: 999px;
+background: #cbd5e1;
+transition: background .2s;
+}
+
+.filtro-participacao-trilho::before {
+content: '';
+position: absolute;
+top: 3px;
+left: 3px;
+width: 19px;
+height: 19px;
+border-radius: 50%;
+background: white;
+box-shadow: 0 2px 5px rgba(0,0,0,.15);
+transition: transform .2s;
+}
+
+.filtro-participacao-input:checked + .filtro-participacao-trilho {
+background: #2563eb;
+}
+
+.filtro-participacao-input:checked + .filtro-participacao-trilho::before {
+transform: translateX(19px);
+}
+
+.filtro-participacao-input:focus-visible + .filtro-participacao-trilho {
+outline: 3px solid rgba(37,99,235,.3);
+outline-offset: 3px;
+}
+
+@media (max-width: 480px) {
+.filtro-participacao-premium {
+padding: 11px 12px;
+gap: 10px;
+}
+.filtro-participacao-texto strong {
+font-size: 12px;
+}
+.filtro-participacao-texto small {
+font-size: 10px;
+}
+}
+
+
+/* CORRECAO_TOGGLE_PREMIUM_V2 */
+
+.filtro-principal .filtro-participacao-input {
+position: absolute;
+width: 1px;
+height: 1px;
+padding: 0;
+margin: 0;
+opacity: 0;
+pointer-events: none;
+}
+
+.filtro-principal .filtro-participacao-trilho {
+display: inline-block;
+position: relative;
+flex: 0 0 44px;
+width: 44px;
+height: 25px;
+min-width: 44px;
+border-radius: 999px;
+background: #cbd5e1;
+vertical-align: middle;
+}
+
+.filtro-principal .filtro-participacao-input:checked
++ .filtro-participacao-trilho {
+background: #2563eb;
+}
+
+.filtro-principal .filtro-participacao-trilho::before {
+content: '';
+position: absolute;
+top: 3px;
+left: 3px;
+width: 19px;
+height: 19px;
+border-radius: 50%;
+background: #fff;
+transition: transform .2s;
+}
+
+.filtro-principal .filtro-participacao-input:checked
++ .filtro-participacao-trilho::before {
+transform: translateX(19px);
+}
